@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كتاب النحو التفاعلي – الصف التاسع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#12263a;--mut:#51657a;--line:#d3dce6;--ok:#0f7b4f;--no:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a26;--card:#16273a;--ink:#e8eef5;--mut:#9fb2c6;--line:#2a4058;--ok:#4cd39a;--no:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0e1a26;--card:#16273a;--ink:#e8eef5;--mut:#9fb2c6;--line:#2a4058;--ok:#4cd39a;--no:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 Cairo,Tahoma,sans-serif}
+main{max-width:860px;margin:auto;padding:18px 16px 60px}
+h1,h2,h3{font-family:Amiri,"Noto Naskh Arabic",serif;margin:.2em 0}
+h1{font-size:2rem}h2{font-size:1.4rem}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:16px 0}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;text-align:center;cursor:pointer;color:inherit;font:inherit}
+.tile:focus-visible,button:focus-visible,.opt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.seal{width:76px;height:76px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-size:2rem;border:4px double var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);filter:grayscale(1) opacity(.55)}
+.on .seal{filter:none;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 25%,transparent)}
+.tile small{color:var(--mut);display:block;line-height:1.5}
+.box{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--c,var(--ink));border-radius:12px;padding:14px 16px;margin:14px 0}
+.rule{font-size:1.1rem;font-weight:600}
+.map{display:flex;flex-direction:column;align-items:center;gap:10px;margin:10px 0}
+.root{background:var(--c);color:#fff;padding:6px 18px;border-radius:30px;font-weight:800}
+.br{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+.nd{flex:1 1 180px;max-width:260px;border:2px solid var(--c);border-radius:12px;padding:8px;background:var(--card);text-align:center;position:relative}
+.nd b{display:block;color:var(--c);filter:brightness(.9)}
+.nd span{display:block;font-size:.92rem;color:var(--mut);line-height:1.6}
+.ex{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;color:inherit;font:inherit;cursor:pointer}
+.ex em{display:none;font-style:normal;color:var(--ok);font-size:.95rem}.ex.o em{display:block}
+.opt{display:block;width:100%;text-align:start;margin:6px 0;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit;cursor:pointer}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.opt.bad{border-color:var(--no);background:color-mix(in srgb,var(--no) 13%,transparent)}
+.why{display:none;color:var(--mut);font-size:.95rem}.why.s{display:block}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:8px 18px;font:600 1rem Cairo,sans-serif;cursor:pointer;margin:4px 0}
+.gold li{margin:6px 0}
+.res{font-weight:800;font-size:1.1rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== دفعة 1: نظام التصميم + الخريطة + مسرح الجملة ===== */
+:root{--r-fil:#1d4ed8;--r-adat:#b91c1c;--r-mn:#0f766e;--r-mst:#c2410c;--r-mi:#7e22ce;--r-nd:#be185d;--r-sh:#4d7c0f;--r-jw:#0369a1;--r-rb:#a16207;--r-mb:#4338ca;--r-kh:#0e7490;--r-mf:#9a3412;--r-fl:#15803d;--r-mk:#b45309;--r-mg:#047857;--r-tk:#64748b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--r-fil:#93c5fd;--r-adat:#fca5a5;--r-mn:#5eead4;--r-mst:#fdba74;--r-mi:#d8b4fe;--r-nd:#f9a8d4;--r-sh:#bef264;--r-jw:#7dd3fc;--r-rb:#fde047;--r-mb:#a5b4fc;--r-kh:#67e8f9;--r-mf:#fdba74;--r-fl:#86efac;--r-mk:#fcd34d;--r-mg:#6ee7b7;--r-tk:#cbd5e1}}
+:root[data-theme="dark"]{--r-fil:#93c5fd;--r-adat:#fca5a5;--r-mn:#5eead4;--r-mst:#fdba74;--r-mi:#d8b4fe;--r-nd:#f9a8d4;--r-sh:#bef264;--r-jw:#7dd3fc;--r-rb:#fde047;--r-mb:#a5b4fc;--r-kh:#67e8f9;--r-mf:#fdba74;--r-fl:#86efac;--r-mk:#fcd34d;--r-mg:#6ee7b7;--r-tk:#cbd5e1}
+.ex{font-family:Amiri,"Times New Roman",serif;font-size:1.35rem;line-height:2.1;color:var(--ink)}
+.ex em{font-family:Cairo,Tahoma,sans-serif;font-size:.95rem}
+.svgm{display:block;width:100%;height:auto;max-width:720px;margin:6px auto}
+.svgm path{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linecap:round}
+.svgm .sn{cursor:pointer;outline:none}
+.svgm .sn rect{fill:var(--card);stroke:var(--c);stroke-width:2.5;transition:fill .25s,stroke-width .25s}
+.svgm .sn text{fill:var(--ink);font:700 17px Cairo,Tahoma,sans-serif;text-anchor:middle}
+.svgm .sn:hover rect{fill:color-mix(in srgb,var(--c) 12%,var(--card))}
+.svgm .sn[aria-pressed="true"] rect{fill:color-mix(in srgb,var(--c) 18%,var(--card));stroke-width:5}
+.svgm .sn:focus-visible rect{stroke:var(--ink);stroke-dasharray:6 4}
+.svgm .rt rect{fill:var(--c)}.svgm .rt text{fill:#fff;font:800 20px Cairo,Tahoma,sans-serif;text-anchor:middle}
+.mp{min-height:3.6em;background:var(--card);border:1px dashed var(--c,var(--line));border-radius:12px;padding:8px 14px;margin:6px 0}
+.mp .ar{font:400 1.35rem/2 Amiri,serif}
+.stage{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0;padding:14px 8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.w{display:inline-flex;flex-direction:column;align-items:center;padding:4px 12px 2px;border-radius:10px;border-bottom:5px solid var(--k);background:color-mix(in srgb,var(--k) 12%,var(--card));animation:wIn .5s both;animation-delay:var(--d,0s)}
+.w b{font:700 1.7rem/1.7 Amiri,serif;color:var(--ink)}
+.w i{font:600 .8rem/1.4 Cairo,sans-serif;font-style:normal;color:var(--ink);border-top:2px solid var(--k);padding-top:1px;margin-top:-2px}
+.w.fil{--k:var(--r-fil)}.w.adat{--k:var(--r-adat)}.w.mn{--k:var(--r-mn)}.w.mst{--k:var(--r-mst);border-bottom-style:double}.w.mi{--k:var(--r-mi)}.w.nd{--k:var(--r-nd)}.w.sh{--k:var(--r-sh)}.w.jw{--k:var(--r-jw)}.w.rb{--k:var(--r-rb)}.w.mb{--k:var(--r-mb)}.w.kh{--k:var(--r-kh)}.w.mf{--k:var(--r-mf)}.w.fl{--k:var(--r-fl)}.w.mk{--k:var(--r-mk)}.w.mg{--k:var(--r-mg)}.w.tk{--k:var(--r-tk);border-bottom-style:dotted}
+@keyframes wIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.key{display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem;margin:6px 0}
+.key span{padding:0 8px;border-radius:8px;border-bottom:3px solid var(--k);background:color-mix(in srgb,var(--k) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){.w{animation:none}}
+@media print{.btn,.svgm .sn{display:none}}
+
+/* ===== الهوية: زمردي + ذهبي ملكي ===== */
+:root{--bg:#f6f1e2;--card:#fffdf5;--ink:#0a2c22;--mut:#46594f;--line:#dccfa6;--gold:#b8891f;--gold2:#e9c964;--em:#0b6b4f;--ok:#0f7b4f;--no:#b42318}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04201a;--card:#0b3326;--ink:#f4ecd0;--mut:#b9c9bb;--line:#1f5a46;--gold:#e6bf55;--gold2:#f7dc8a;--em:#34d399;--ok:#5fe0a8;--no:#ff9a8f}}
+:root[data-theme="dark"]{--bg:#04201a;--card:#0b3326;--ink:#f4ecd0;--mut:#b9c9bb;--line:#1f5a46;--gold:#e6bf55;--gold2:#f7dc8a;--em:#34d399;--ok:#5fe0a8;--no:#ff9a8f}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 6l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z' fill='none' stroke='%23b8891f' stroke-opacity='.13' stroke-width='1.2'/%3E%3C/svg%3E");background-attachment:fixed}
+h1,h2,h3{font-weight:700;letter-spacing:0}
+h1{font-size:2.6rem;line-height:1.5}h2{font-size:1.75rem;color:var(--em);margin:1em 0 .3em;padding-bottom:4px;border-bottom:2px solid var(--gold)}h3{font-size:1.4rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:var(--gold2)}}
+.hero{text-align:center;padding:26px 10px 8px;position:relative}
+.hero h1{font-size:3.6rem;margin:0;color:var(--em);text-shadow:0 2px 0 var(--gold2),0 6px 14px rgba(0,0,0,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1{color:var(--gold2);text-shadow:0 3px 14px rgba(0,0,0,.5)}}
+.hero .sub{font:700 1.2rem Cairo,sans-serif;color:var(--mut);margin:.2em 0}
+.star{width:84px;height:84px;fill:var(--gold);stroke:var(--em);stroke-width:2;animation:spin 40s linear infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.star circle{fill:var(--em)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orn{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--gold)}.orn i{flex:1;max-width:160px;height:2px;background:linear-gradient(90deg,transparent,var(--gold))}.orn i:last-child{transform:scaleX(-1)}
+.bar{height:14px;border:1px solid var(--gold);background:var(--card)}.bar i{background:linear-gradient(90deg,var(--em),var(--gold2))}
+.btn{background:linear-gradient(180deg,#0e8a65,#065f46);color:#fff6d6;border:2px solid var(--gold);box-shadow:0 4px 0 #04382a,0 8px 14px rgba(0,0,0,.2);border-radius:12px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #04382a}
+.box{background:var(--card);border:1px solid var(--line);border-inline-start:7px solid var(--c,var(--gold));box-shadow:0 2px 0 var(--gold),0 10px 22px -12px rgba(6,60,45,.35);transition:transform .25s,box-shadow .25s}
+@media (hover:hover){.box:hover{transform:translateY(-3px);box-shadow:0 2px 0 var(--gold),0 16px 26px -12px rgba(6,60,45,.45)}}
+/* بطاقات ثلاثية الأبعاد */
+.grid{perspective:1100px;gap:18px}
+.tile{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .3s;background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--c) 10%,var(--card)));border:3px solid var(--gold);border-radius:18px;padding:18px 12px 16px;box-shadow:0 1px 0 var(--gold2) inset,0 18px 28px -14px rgba(4,50,38,.55),6px 8px 0 -2px color-mix(in srgb,var(--c) 70%,#000)}
+.tile::before{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:12px;pointer-events:none;transform:translateZ(8px)}
+.tile::after{content:"";position:absolute;inset:0;border-radius:15px;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.38),transparent 55%);opacity:var(--sh,0);transition:opacity .2s}
+.tile h3{transform:translateZ(26px);color:var(--ink);font-size:1.3rem}.tile small{transform:translateZ(14px)}
+.seal{transform:translateZ(50px);width:88px;height:88px;border:4px double var(--gold);background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 70%,#7a5a0a);box-shadow:0 10px 16px rgba(0,0,0,.35),inset 0 -4px 6px rgba(0,0,0,.25),inset 0 3px 4px rgba(255,255,255,.5);filter:grayscale(.85) opacity(.6)}
+.on .seal{filter:none;box-shadow:0 10px 16px rgba(0,0,0,.35),0 0 0 6px color-mix(in srgb,var(--gold) 30%,transparent),inset 0 3px 4px rgba(255,255,255,.5)}
+.on::after{content:"✓ متقَن";position:absolute;top:10px;inset-inline-start:10px;font:800 .75rem Cairo;background:var(--em);color:#fff;padding:0 8px;border-radius:9px;transform:translateZ(40px);opacity:1;background-image:none;inset-block:auto}
+.on::after{inset:10px auto auto 10px;width:auto;height:auto}
+.svgm path{stroke:var(--gold);stroke-width:3}
+.svgm .sn rect{stroke:var(--gold);filter:drop-shadow(0 4px 3px rgba(0,0,0,.2))}
+.svgm .rt rect{fill:url(#g)}
+.svgm .sn[aria-pressed="true"] rect{fill:color-mix(in srgb,var(--gold) 28%,var(--card));stroke:var(--em)}
+.root{background:linear-gradient(180deg,#0e8a65,#065f46);border:2px solid var(--gold)}
+.mp{border:2px dashed var(--gold)}
+.stage{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--gold) 8%,var(--card)));border:2px solid var(--gold)}
+footer{border-top:3px double var(--gold)!important}
+@media (prefers-reduced-motion:reduce){.star{animation:none}.tile{transition:none}}
+@media (max-width:520px){.hero h1{font-size:2.8rem}}
+</style></head><body><main id="app"></main><footer style="text-align:center;color:var(--mut);border-top:1px solid var(--line);max-width:860px;margin:0 auto;padding:14px 16px 28px;font-size:.95rem">تطوير anas- 2026</footer>
+<script>
+const L=[
+{id:"ila",ic:"🛡️",c:"#065f46",t:"الاستثناء بـ«إلا»",n:"حارس الاستثناء",
+rule:"المستثنى بعد «إلا»: منصوب وجوباً بعد الكلام التام المثبت، ويجوز نصبه أو إتباعه بدلاً بعد التام المنفي، ويُعرب حسب موقعه في الناقص.",
+m:["إلا",[["تام مثبت","منصوب وجوباً"],["تام منفي","نصب أو بدل"],["ناقص","حسب موقعه، و«إلا» ملغاة"]]],
+ex:[["نجحَ الطلابُ إلا كسولاً.","كسولاً: مستثنى منصوب وجوباً (تام مثبت)."],["ما سافرَ أحدٌ إلا خالدٌ.","خالدٌ: بدل من «أحد» مرفوع، ويجوز نصبه على الاستثناء."],["ما قرأتُ إلا كتاباً.","كتاباً: مفعول به منصوب (ناقص)."]],
+bk:[{t:"س٤-أ: «قد يهونُ العمرُ إلا ساعةً» — نوع الاستثناء؟",o:["تام مثبت","تام منفي","ناقص"],a:0,w:"ذُكر المستثنى منه (العمر) والكلام مثبت، فالمستثنى «ساعةً» منصوب وجوباً."},{t:"س٤-ج: «يفخرُ الوطنُ بأبنائه إلا المتخاذلين» — نوع الاستثناء؟",o:["تام مثبت","تام منفي","ناقص"],a:0,w:"تام مثبت؛ «المتخاذلين» مستثنى منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم."},{t:"س٤-د: «ما علينا إلا الحذرُ من الأعداء» — نوع الاستثناء؟",o:["تام مثبت","تام منفي","ناقص"],a:2,w:"لم يُذكر المستثنى منه، فهو ناقص، و«الحذرُ» مبتدأ مؤخر مرفوع."},{k:["نجحَ","الطلابُ","إلا","طالبَيْنِ"],a:[3,1],q:"س٥-أ: «نجحَ الطلابُ إلا طالبَيْنِ» — حدّد المستثنى ثم المستثنى منه.",w:"المستثنى «طالبَيْنِ» والمستثنى منه «الطلابُ»."},{t:"س٦-هـ: «لم يُكرمْ إلا المتفوقُ» — إعراب «المتفوقُ»؟",o:["مستثنى منصوب","نائب فاعل مرفوع","مضاف إليه"],a:1,w:"الاستثناء ناقص و«إلا» ملغاة، فيُعرب الاسم حسب موقعه: نائب فاعل."},{p:"س٩ (نموذج الإعراب): «ما غابَ الطلابُ إلا طالباً»",r:"ما: أداة نفي لا محل لها · غابَ: فعل ماضٍ مبني على الفتح · الطلابُ: فاعل مرفوع بالضمة · إلا: حرف استثناء مبني على السكون · طالباً: مستثنى منصوب جوازاً، وعلامة نصبه الفتحة (ويجوز إعرابه بدلاً مرفوعاً)."},{p:"س١٠: أعرب «لن أصاحبَ إلا الطالبَ المجتهدَ»",r:"لن: حرف نصب ونفي · أصاحبَ: فعل مضارع منصوب بلن، وعلامة نصبه الفتحة · إلا: أداة حصر ملغاة · الطالبَ: مفعول به منصوب · المجتهدَ: نعت منصوب."}],
+q:[["«حضرَ الضيوفُ إلا سعيداً» — إعراب «سعيداً»؟",["فاعل مرفوع","مستثنى منصوب وجوباً","بدل مرفوع","مضاف إليه"],1,"الكلام تام مثبت، فالمستثنى منصوب وجوباً."],["«ما نجحَ إلا المجتهدُ» — نوع الاستثناء؟",["تام مثبت","تام منفي","ناقص","لا استثناء فيه"],2,"لم يُذكر المستثنى منه، فهو ناقص، و«المجتهدُ» فاعل."]]},
+{id:"ghayr",ic:"🧭",c:"#0f766e",t:"غير وسوى وخلا وعدا",n:"رفيق الجر والنصب",
+rule:"«غير» و«سوى» اسمان يأخذان إعراب المستثنى بعد «إلا»، وما بعدهما مضاف إليه مجرور دائماً. أما «خلا» و«عدا» فإن سبقتهما «ما» فهما فعلان والمستثنى منصوب، وإلا جاز النصب أو الجر.",
+m:["أدوات أخرى",[["غير وسوى","اسمان؛ بعدهما مجرور بالإضافة"],["خلا وعدا","فعلان: منصوب · حرفا جر: مجرور"],["ما خلا / ما عدا","فعلان فقط؛ المستثنى منصوب"]]],
+ex:[["حضرَ الطلابُ غيرَ زيدٍ.","غيرَ: مستثنى منصوب، وزيدٍ: مضاف إليه مجرور."],["قامَ القومُ ما عدا زيداً.","عدا: فعل ماضٍ جامد، وزيداً: مفعول به منصوب."],["ما نجحَ سوى المجتهدِ.","سوى: فاعل مرفوع بضمة مقدرة، والمجتهدِ: مضاف إليه."]],
+bk:[{t:"س2: «تفوّقَ طلابُ الصفِّ ما عدا طالباً» — لماذا نُصب «طالباً»؟",o:["لأن «ما عدا» فعل ماضٍ وهو مفعول به","لأنه مضاف إليه","لأنه فاعل"],a:0,w:"بعد «ما» يتعين أن «عدا» فعل جامد، والمستثنى بعده مفعول به منصوب."},{t:"س4: «كلُّ المصائبِ قد تمرُّ على الفتى وتهونُ غيرَ شماتةِ الأعداءِ» — إعراب «غيرَ»؟",o:["مستثنى منصوب وجوباً لأن الاستثناء تام مثبت","فاعل مرفوع","مضاف إليه مجرور"],a:0,w:"«غير» اسم منصوب على الاستثناء وهو مضاف، و«شماتةِ» مضاف إليه مجرور، و«الأعداءِ» مضاف إليه."},{p:"س4 (النموذج الكامل): أعرب بيت «كلُّ المصائبِ قد تمرُّ على الفتى وتهونُ غيرَ شماتةِ الأعداءِ»",r:"كلُّ: مبتدأ مرفوع وهو مضاف · المصائبِ: مضاف إليه مجرور · قد: حرف تحقيق · تمرُّ: فعل مضارع مرفوع وفاعله ضمير مستتر تقديره «هي» · على: حرف جر · الفتى: اسم مجرور بالكسرة المقدرة للتعذر · وجملة «تمرُّ…» في محل رفع خبر · وتهونُ: الواو عاطفة، وتهونُ فعل مضارع مرفوع · غيرَ: مستثنى منصوب وجوباً (تام مثبت) وهو مضاف · شماتةِ: مضاف إليه مجرور · الأعداءِ: مضاف إليه مجرور."},{p:"س5: أعرب «حفظتُ عهدَ الإمامِ عليٍّ ما عدا سطرين»",r:"حفظتُ: فعل ماضٍ مبني على السكون لاتصاله بتاء الفاعل، والتاء فاعل في محل رفع · عهدَ: مفعول به منصوب وهو مضاف · الإمامِ: مضاف إليه مجرور · عليٍّ: مضاف إليه مجرور · ما: حرف مصدري · عدا: فعل ماضٍ جامد مبني على الفتح المقدر، وفاعله ضمير مستتر وجوباً تقديره «هو» · سطرين: مفعول به منصوب وعلامة نصبه الياء لأنه مثنى."},{p:"س2: أكمل بمستثنى مناسب: (أ) تفوّقَ طلابُ الصفِّ عدا … (ب) تعاونَ المواطنون ما خلا … (ج) لن أساعدَ أحداً سوى …",r:"أجوبة نموذجية: (أ) عدا طالبٍ أو طالباً (جر أو نصب) · (ب) ما خلا مواطناً (النصب وجوباً بعد «ما») · (ج) سوى المحتاجِ (جر بالإضافة)."}],
+q:[["«حضرَ الطلابُ غيرَ زيدٍ» — إعراب «زيدٍ»؟",["مستثنى منصوب","مضاف إليه مجرور","فاعل","بدل"],1,"الاسم بعد «غير» مجرور بالإضافة دائماً."],["«جاءوا ما خلا خالداً» — لماذا نُصب «خالداً»؟",["لأنه فاعل","لأن «ما» سبقت «خلا» فهي فعل","لأنه بدل","لأنه مضاف"],1,"بعد «ما» يتعين أنها فعل، والمستثنى مفعول به."]]},
+{id:"nida",ic:"📣",c:"#92400e",t:"أسلوب النداء",n:"صاحب الصوت العالي",
+rule:"المنادى مبني على الضم إذا كان علماً مفرداً أو نكرة مقصودة (وينوب عنه الألف والواو في المثنى وجمع المذكر)، ويكون منصوباً إذا كان مضافاً أو شبيهاً بالمضاف أو نكرة غير مقصودة.",
+m:["المنادى",[["مبني","علم مفرد · نكرة مقصودة"],["منصوب","مضاف · شبيه بالمضاف"],["منصوب","نكرة غير مقصودة"]]],
+ex:[["يا محمدُ اجتهدْ.","محمدُ: منادى مبني على الضم في محل نصب."],["يا عبدَ اللهِ.","عبدَ: منادى مضاف منصوب."],["يا مسلمونَ.","مبني على الواو (جمع مذكر سالم) في محل نصب."]],
+bk:[{t:"س1-ج: «يا قارئاً القرآنَ، جوّدْ قراءتَك» — نوع المنادى؟",o:["علم مفرد مبني على الضم","شبيه بالمضاف منصوب","نكرة مقصودة مبنية على الضم"],a:1,w:"«قارئاً» عمل في «القرآنَ» فتمّم معناه، فهو شبيه بالمضاف ويُنصب."},{t:"س1-د: «يا معلمونَ، أنتم قدوةُ الشبابِ» — المنادى؟",o:["مبني على الواو في محل نصب","منصوب بالفتحة","مرفوع بالواو"],a:0,w:"جمع المذكر السالم يُبنى على ما يُرفع به (الواو) في محل نصب."},{t:"س3: «يا رجلانِ» — نوع المنادى؟",o:["مثنى مبني على الألف في محل نصب","مضاف منصوب","علم مفرد مبني على الضم"],a:0,w:"المثنى يُبنى على الألف في محل نصب."},{p:"س3: بيّن نوع كلٍّ وإعرابه: إبراهيمُ · واثقاً بالله · عبدَ الله",r:"إبراهيمُ: علم مفرد مبني على الضم في محل نصب · واثقاً بالله: شبيه بالمضاف منصوب وعلامة نصبه الفتحة · عبدَ الله: منادى مضاف منصوب بالفتحة، ولفظ الجلالة مضاف إليه مجرور."},{p:"س2: أكمل: (أ) … بنيَّ احذرْ رفقاءَ السوءِ (حرف نداء) · (ب) يا … أدِّ واجبَك (نكرة غير مقصودة) · (ج) يا … جهودُكما رائعةٌ (مبني على الألف) · (د) يا … كنْ مواظباً (علم مفرد)",r:"(أ) يا · (ب) مسلماً · (ج) صديقانِ · (د) خالدُ."},{p:"س4 (النموذج): أعرب «يا أملَ البلادِ، تنبّهوا للخطرِ»",r:"يا: حرف نداء مبني على السكون · أملَ: منادى منصوب لأنه مضاف · البلادِ: مضاف إليه مجرور · تنبّهوا: فعل أمر مبني على حذف النون لأنه من الأفعال الخمسة، والواو ضمير في محل رفع فاعل · للخطرِ: اللام حرف جر، والخطرِ اسم مجرور."}],
+q:[["«يا عبدَ الرحمنِ» — المنادى؟",["مبني على الضم","منصوب لأنه مضاف","مرفوع","مجرور"],1,"المضاف من المنادى يُنصب."],["«يا طالبانِ» — علامة بناء المنادى؟",["الضمة","الفتحة","الألف","الواو"],2,"المثنى يُبنى على الألف في محل نصب."]]},
+{id:"shart",ic:"⚖️",c:"#866213",t:"أسلوب الشرط",n:"ميزان السبب والنتيجة",
+rule:"جملة الشرط: أداة شرط + فعل الشرط + جواب الشرط. وإذا كانت الأداة جازمة (إنْ، مَن، ما، مهما، متى، أينما…) جُزم فعل الشرط وجوابه.",
+m:["الشرط",[["الأداة","إنْ · مَن · ما · مهما · متى"],["فعل الشرط","مجزوم"],["الجواب","مجزوم"]]],
+ex:[["إنْ تجتهدْ تنجحْ.","تجتهدْ فعل الشرط وتنجحْ جوابه، وكلاهما مجزوم بالسكون."],["مَن يزرعْ يحصدْ.","مَن: اسم شرط جازم مبني في محل رفع مبتدأ."],["متى تحضرْ أحضرْ.","متى: ظرف زمان شرطي جازم."]],
+q:[["«إنْ تذاكرْ تنجحْ» — علامة جزم «تنجحْ»؟",["الفتحة","الضمة","السكون","حذف النون"],2,"المضارع الصحيح الآخر يُجزم بالسكون."],["أي الأدوات تجزم فعلين؟",["لو","مهما","كأنّ","لكنّ"],1,"«مهما» اسم شرط جازم، و«لو» غير جازمة."]]},
+{id:"fa",ic:"🔗",c:"#166534",t:"اقتران جواب الشرط بالفاء",n:"جسر الجواب",
+rule:"إذا لم يصلح الجواب أن يكون فعل شرط وجبت الفاء: كالجملة الاسمية، والأمر والنهي والدعاء، والفعل الجامد، و«ما» و«لن» و«قد» والسين وسوف.",
+m:["الفاء واجبة",[["جملة اسمية","فأنتَ ناجحٌ"],["طلب","فاعملْ · فلا تتكاسلْ"],["نفي وتنفيس","فلن · فما · فسوف · فقد"]]],
+ex:[["إنْ تجتهدْ فأنتَ ناجحٌ.","الجواب جملة اسمية، فاقترنت بالفاء."],["مَن يتهاونْ فلن ينجحَ.","اقترنت بالفاء لوجود «لن»."],["إنْ جاءَ زيدٌ فأكرمْهُ.","الجواب فعل أمر (طلب)."]],
+q:[["أي جواب تجب فيه الفاء؟",["تنجحْ","نجحتَ","أنتَ ناجحٌ","ينجحْ"],2,"الجملة الاسمية لا تصلح أن تكون فعل شرط."],["«إنْ تتكاسلْ … لن تنجحَ» — ما الذي يكمل الجواب؟",["ف","ثم","أو","لا شيء"],0,"«لن» تستوجب الفاء في الجواب."]]},
+{id:"taajjub",ic:"😲",c:"#7c4a0a",t:"أسلوب التعجب",n:"دهشة بصيغتين",
+rule:"للتعجب صيغتان قياسيتان: «ما أفعلَه!» و«أفعِلْ به!». ويُشترط في الفعل أن يكون ثلاثياً تاماً مبنياً للمعلوم قابلاً للتفاضل.",
+m:["التعجب",[["ما أفعلَه","ما: نكرة تامة مبتدأ"],["أفعِلْ به","فعل جاء بصورة الأمر"],["غير الثلاثي","ما أشدَّ + مصدر الفعل"]]],
+ex:[["ما أجملَ السماءَ!","ما: نكرة تامة مبتدأ، أجملَ: فعل ماضٍ، السماءَ: مفعول به."],["أجمِلْ بالسماءِ!","أجمِلْ: فعل ماضٍ جاء بصيغة الأمر، والباء حرف جر زائد."],["ما أشدَّ استخراجَهم للنفطِ!","استُعين بـ«أشدَّ» لأن «استخرج» غير ثلاثي."]],
+q:[["«ما أروعَ الصدقَ!» — إعراب «الصدقَ»؟",["فاعل","مفعول به","مبتدأ","خبر"],1,"الاسم بعد فعل التعجب مفعول به منصوب."],["أي الأفعال لا يُتعجب منه مباشرة؟",["كتبَ","جملَ","استخرجَ","شرفَ"],2,"«استخرج» غير ثلاثي."]]},
+{id:"madh",ic:"🌟",c:"#6b5410",t:"أسلوب المدح والذم",n:"مدح يرفع وذم يخفض",
+rule:"«نِعمَ» للمدح و«بئسَ» للذم، وهما فعلان ماضيان جامدان، بعدهما فاعل ثم المخصوص بالمدح أو الذم. و«حبّذا» للمدح و«لا حبّذا» للذم.",
+m:["المدح والذم",[["نعمَ","مدح"],["بئسَ","ذم"],["حبّذا · لا حبّذا","مدح · ذم"]]],
+ex:[["نعمَ الخُلُقُ الصدقُ.","الخلقُ: فاعل، والصدقُ: المخصوص بالمدح مبتدأ مؤخر."],["بئسَ الخُلُقُ الكذبُ.","الكذبُ: المخصوص بالذم."],["حبّذا العلمُ.","«حبّذا» فعل وفاعل للمدح، والعلمُ: المخصوص."]],
+q:[["«نعمَ الخُلُقُ الصدقُ» — إعراب «الصدقُ»؟",["فاعل","المخصوص بالمدح مبتدأ مؤخر","مفعول به","نعت"],1,"الفاعل «الخلقُ»، والمخصوص يأتي بعده."],["أي العبارات تفيد الذم؟",["نعمَ الصديقُ الوفيُّ","حبّذا العلمُ","لا حبّذا الكسلُ","نعمَ ما فعلتَ"],2,"«لا حبّذا» للذم."]]},
+{id:"ighra",ic:"🚨",c:"#14532d",t:"الإغراء والتحذير",n:"إشارة الالتزام والاجتناب",
+rule:"الإغراء: حثّ المخاطب على أمر محمود فيُنصب بفعل محذوف وجوباً تقديره «الزمْ». والتحذير: تنبيهه إلى أمر مكروه ليجتنبه، وتقديره «احذرْ» أو «باعدْ».",
+m:["الأسلوبان",[["الإغراء","العلمَ العلمَ ← الزمْ"],["التحذير","الكذبَ الكذبَ ← احذرْ"],["إياك والكذبَ","تحذير بـ«إيّاك»"]]],
+ex:[["العلمَ العلمَ!","مفعول به لفعل محذوف وجوباً تقديره: الزمْ."],["الكذبَ الكذبَ!","مفعول به لفعل محذوف تقديره: احذرْ."],["إياكَ والكذبَ!","إياكَ: مفعول به لفعل محذوف تقديره: باعدْ."]],
+q:[["«الصدقَ الصدقَ» أسلوب…",["تحذير","إغراء","نداء","شرط"],1,"حثّ على أمر محمود، فهو إغراء."],["تقدير الفعل المحذوف في «إياكَ والكذبَ»؟",["الزمْ","احذرْ","افعلْ","اشكرْ"],1,"تقديره: احذرْ أو باعدْ."]]}];
+const X={
+ila:{s:"تخيّل «إلا» بوابةً تُخرج واحداً من مجموعة: «حضر الطلابُ إلا خالداً» أي دخلوا كلهم ما عدا خالداً. فإن لم تُذكر المجموعة («ما حضر إلا خالدٌ») صار الكلام حصراً لا استثناءً، فيأخذ خالدٌ إعرابه العادي (فاعل).",e:"نصب كل ما بعد «إلا». الصواب: النصب وجوباً مع التام المثبت، وجوازاً مع التام المنفي (والأرجح البدل)، ولا نصب بسبب «إلا» في الناقص.",h:"مثبت تام = نصب واجب · منفي تام = نصب أو بدل · ناقص = حسب موقعه.",tf:[["في «ما حضرَ إلا خالدٌ» خالدٌ مستثنى منصوب.",false,"الاستثناء ناقص، وخالدٌ فاعل مرفوع."],["«حضرَ القومُ إلا زيداً»: زيداً منصوب وجوباً.",true,"الكلام تام مثبت."]]},
+ghayr:{s:"«غير» و«سوى» اسمان يحملان إعراب المستثنى بأنفسهما، ثم يُمسكان بما بعدهما فيجرّانه بالإضافة: كأن «غير» تمسك بيد زيد فتجرّه.",e:"جرّ ما بعد «غير» ثم نسيان إعراب «غير» نفسها. أعربهما معاً.",h:"غير وسوى: الإعراب عليهما والجر لما بعدهما · «ما» تجعل خلا وعدا فعلين فقط.",tf:[["«قامَ القومُ ما عدا زيداً»: زيداً مجرور.",false,"بعد «ما» يتعين الفعل، فيُنصب المستثنى."],["«قامَ القومُ سوى زيدٍ»: زيدٍ مضاف إليه.",true,"ما بعد «سوى» مجرور بالإضافة."]]},
+nida:{s:"أنت تنادي صديقك في الزحام: إن ناديت اسماً مفرداً معروفاً صرخت به وحده (ضمة، مبني). وإن ربطته بغيره («يا عبدَ الله») أخذ حالة النصب.",e:"ضم المضاف: «يا عبدُ الله» خطأ، والصواب «يا عبدَ الله».",h:"مفرد معرفة = ضم · غير ذلك = نصب (مضاف، شبيه بالمضاف، نكرة غير مقصودة).",tf:[["«يا غافلاً تنبّه»: غافلاً مبني على الضم.",false,"نكرة غير مقصودة، فهو منصوب."],["«يا زيدانِ» مبني على الألف.",true,"المثنى يُبنى على الألف."]]},
+shart:{s:"الشرط جسر: إن عبرتَ السبب (فعل الشرط) وصلتَ النتيجة (الجواب). والأداة الجازمة حارس الجسر، تجزم الطرفين.",e:"رفع الجواب بعد أداة جازمة. الصواب جزمه: إنْ تدرسْ تنجحْ.",h:"جازمة: إنْ، مَن، ما، مهما، متى، أينما · غير جازمة غالباً: لو، إذا.",tf:[["«إنْ يجتهدْ زيدٌ ينجحْ» الفعلان مجزومان.",true,"«إنْ» أداة شرط جازمة."],["«لو» تجزم فعلين.",false,"«لو» غير جازمة."]]},
+fa:{s:"الفاء مظلة: إن كان الجواب يصلح أن يقع بعد الأداة بلا حماية (مضارع أو ماضٍ) نزل بلا فاء، وإن لم يصلح (اسمية، طلب، لن، ما، قد، السين) احتاج مظلة الفاء.",e:"ترك الفاء مع الجملة الاسمية: «إنْ اجتهدتَ أنتَ ناجحٌ» خطأ.",h:"اسمية طلبية وبجامد وبما وقد وبلن وبالتنفيس.",tf:[["«إنْ تدرسْ … تنجحْ» تجب فيها الفاء.",false,"الجواب مضارع يصلح شرطاً فلا فاء."],["«إنْ جاءَ زيدٌ … أكرمْهُ» تجب فيها الفاء.",true,"الجواب أمر (طلب)."]]},
+taajjub:{s:"التعجب صرخة دهشة تُصاغ في قالبين ثابتين كقالب الحلوى: «ما أفعلَه» أو «أفعِلْ به». ولا يدخل القالب إلا فعل ثلاثي تام.",e:"التعجب المباشر من غير الثلاثي. استعن بـ«أشدّ/أكثر» + المصدر.",h:"ما + ماضٍ + منصوب · أفعِلْ به: أمر لفظاً وتعجب معنى.",tf:[["«ما أجملَ الوردةُ» صحيحة.",false,"الصواب «الوردةَ» مفعول به منصوب."],["«ما» في «ما أحسنَ الصدقَ» نكرة تامة بمعنى شيء.",true,"وهي مبتدأ."]]},
+madh:{s:"«نعمَ» و«بئسَ» ميزانان: الأول يرفع من قدر الشخص والثاني يخفضه. بعد الميزان يأتي الفاعل ثم صاحب الحكم (المخصوص) كبطاقة تعريف.",e:"جعل المخصوص فاعلاً. الفاعل هو المعرّف بـ«أل» بعد الفعل مباشرة.",h:"فعل + فاعل بـ«أل» + مخصوص · «لا» قبل «حبّذا» تقلب المدح ذماً.",tf:[["«بئسَ الخُلُقُ الكذبُ» تفيد المدح.",false,"«بئس» للذم."],["«نعمَ الرجلُ خالدٌ»: خالدٌ هو المخصوص بالمدح.",true,"مبتدأ مؤخر."]]},
+ighra:{s:"كإشارة المرور: الإغراء ضوء أخضر «الزمْه!» والتحذير ضوء أحمر «احذرْه!». يُحذف الفعل لأن الموقف عاجل، ونحن نقدّره.",e:"إعراب المنصوب مبتدأ. هو مفعول به لفعل محذوف وجوباً.",h:"إغراء = الزمْ · تحذير = احذرْ أو باعدْ.",tf:[["«العلمَ العلمَ» أسلوب تحذير.",false,"هو إغراء، تقديره: الزمِ العلمَ."],["«إياكَ والكذبَ» أسلوب تحذير.",true,"تقديره: احذرْ."]]}};
+const SO=["إن","من","مهما","لو","لولا","إذا"];
+const T={
+ila:[{n:"إلا مع الكلام التام المثبت",w:"المستثنى بعدها منصوب وجوباً",f:"جملة مثبتة تامة + إلا + اسم منصوب",ex:["حفظت القصيدةَ [إلا] بيتَين","تنبّه الشعبُ لهذه الحرب [إلا] الغافلَ","نجح الطلابُ [إلا] طالبَين"]},{n:"إلا مع التام المنفي",w:"يجوز بعدها النصب أو الإتباع بدلاً",f:"ما / لم + ... + إلا + منصوب أو بدل",ex:["لم ينخدعِ الناسُ [إلا] القليلَ (أو القليلُ)","ما تفرّقتِ الأمم [إلا] الجاهلين (أو الجاهلون)","ما سافر أحدٌ [إلا] خالدٌ"]},{n:"إلا مع الناقص (المفرَّغ)",w:"تُلغى، ويُعرب ما بعدها حسب موقعه",f:"ما + فعل + إلا + (فاعل أو مفعول…)",ex:["ما يريد الأعداءُ [إلا] زعزعةَ إسلامنا","ما الحربُ الناعمةُ [إلا] صورةٌ جديدةٌ لغزونا","ما قرأتُ [إلا] كتاباً"]}],
+ghayr:[{n:"غير",w:"اسم يُعرب إعراب المستثنى بإلا، وما بعده مجرور دائماً",f:"... + غير + مضاف إليه مجرور",o:["غير","سوى","خلا","عدا","ما عدا"],ex:["يلتزم الولاةُ العدلَ [غير] الظالمِ","لم يقصّرْ في واجبه [غير] مسؤولٍ","لا أكره [غير] الظالمِ"]},{n:"سوى",w:"مثل غير في الإعراب، وإعرابها مقدّر للتعذّر",f:"... + سوى + مضاف إليه مجرور",o:["غير","سوى","خلا","عدا","ما عدا"],ex:["يلتزم الولاةُ العدلَ [سوى] الظالمِ","لم يقصّر الطلابُ في تعاونهم [سوى] طالبٍ","ما نجح [سوى] المجتهدِ"]},{n:"خلا",w:"فعل ماضٍ (المستثنى مفعول به) أو حرف جر (المستثنى مجرور)",f:"... + خلا + منصوب أو مجرور",o:["غير","سوى","خلا","عدا","ما عدا"],ex:["حضر المعلمون [خلا] معلماً (أو خلا معلمٍ)","نجح الطلابُ [خلا] طالباً","حضر الضيوفُ [خلا] زيداً"]},{n:"عدا",w:"مثل خلا تماماً",f:"... + عدا + منصوب أو مجرور",o:["غير","سوى","خلا","عدا","ما عدا"],ex:["نجح الطلابُ في الاختبار [عدا] طالبٍ (أو طالباً)","حضر القومُ [عدا] خالداً"]},{n:"ما عدا وما خلا",w:"بعد «ما» يتعيّن أنهما فعلان؛ فالمستثنى منصوب فقط",f:"... + ما عدا / ما خلا + منصوب",o:["غير","سوى","خلا","عدا","ما عدا"],ex:["نجح الطلابُ [ما عدا] طالباً","حضر المعلمون [ما خلا] معلماً"]}],
+nida:[{n:"أدوات النداء",w:"تأتي قبل المنادى: يا، أيا، هيا، أ، أي",f:"أداة نداء + منادى + جملة الطلب",o:["يا","أيا","هيا","أ"],ex:["[يا] عبدَ الرحمنِ ازرعْ أرضَك","[أيا] مزارعاً كنْ مخلصاً","[هيا] أخي أسرعْ"]},{n:"منادى مبني على الضم أو ما ينوب عنه",w:"العلم المفرد والنكرة المقصودة",f:"يا + علم مفرد ← مبني على ما يُرفع به",ex:["يا زيدُ، تشتهر بلادُنا بالزراعة","يا سالمُ ويا خالدُ","يا سالمان ويا خالدان"]},{n:"منادى منصوب: مضاف",w:"الجزء الأول منصوب",f:"يا + مضاف + مضاف إليه",ex:["يا عبدَ الرحمنِ","يا أبناءَ الوطنِ","يا مهندسي الزراعةِ"]},{n:"منادى منصوب: شبيه بالمضاف",w:"اسم يتمّم معناه ما بعده",f:"يا + اسم + متعلّق به",ex:["يا مغيثاً عبادَه، سبحانك","يا طالعاً جبلاً","يا زارعاً أرضَه"]},{n:"منادى منصوب: نكرة غير مقصودة",w:"تنادي أي شخص دون تعيين",f:"يا + نكرة منصوبة",ex:["أيا مزارعاً كنْ مخلصاً","يا سامعاً اشهدْ","يا عاصياً تُبْ إلى الله"]}],
+shart:[{n:"إن",w:"الحرف الوحيد الجازم، وبقية الجوازم أسماء",f:"إن + فعل الشرط + جواب (مجزومان)",o:SO,ex:["[إن] تجاهدْ في الله تكسبْ خيراً كثيراً","[إن] تأتِنا تلقَ خيراً","[إن] تجتهدْ تنجحْ"]},{n:"من ومتى وأين",w:"أسماء شرط جازمة (من للعاقل، متى للزمان، أين للمكان)",f:"اسم شرط + فعل مضارع مجزوم + جواب مجزوم",o:SO,ex:["[من] يصبرْ في جهاده يرزقْه اللهُ خيراً","متى يأتِ النصرُ يفرحْ أولياءُ الله","أينَ ينتشرِ العدوُّ يجدْ مواجهةً قويةً"]},{n:"مهما وما",w:"اسما شرط جازمان (مهما لغير العاقل، وما لغير العاقل أيضاً)",f:"مهما / ما + فعل مجزوم + جواب مجزوم",o:SO,ex:["[مهما] يحاولْ أعداءُ الله طمسَ الجهاد تبقَ رايتُه خفاقةً","ما تفعلوا من خيرٍ يعلمْه الله"]},{n:"لو",w:"غير جازمة؛ تفيد امتناع الجواب لامتناع الشرط",f:"لو + ماضٍ + (لـ) + ماضٍ",o:SO,ex:["[لو] جاهدنا في الله حقَّ جهاده لما استخفَّ بنا أعداؤنا"]},{n:"لولا",w:"غير جازمة؛ امتناع لوجود، وبعدها مبتدأ",f:"لولا + مبتدأ + جواب ماضٍ",o:SO,ex:["[لولا] المرابطون في سبيل الله لأحاط بنا الأعداء"]},{n:"إذا",w:"ظرف لما يُستقبل، غير جازم هنا",f:"إذا + فعل + جواب",o:SO,ex:["[إذا] تخلّتِ الأمةُ عن الجهاد ضعفتْ شوكتُها"]}],
+fa:[{n:"الجواب جملة اسمية",w:"تجب الفاء",f:"أداة شرط + فعل الشرط + فـ + مبتدأ + خبر",ex:["مَن يعكفْ على دراسة القرآن [فـ]هو أكثرُ الناس فهماً لمقاصده"]},{n:"الجواب فعل أمر (طلب)",w:"تجب الفاء",f:"... + فـ + فعل أمر أو نهي",ex:["إنْ أردتَ النصرَ [فـ]كنْ مع الحق"]},{n:"الجواب فعل جامد",w:"تجب الفاء",f:"... + فـ + نعم / بئس / عسى / ليس",ex:["متى تخفْ من الظالم [فـ]بئسَ ما تفعلُ"]},{n:"الجواب مسبوق بـ لن أو ما",w:"تجب الفاء",f:"... + فـ + لن / ما + فعل",ex:["إذا أحببتَ الحياةَ [فـ]لن تعيشَ عزيزاً","إنْ سطّرتَ سيرةَ الشهداء [فـ]ما ضاعتْ تضحياتُهم"]},{n:"الجواب مسبوق بقد أو السين",w:"تجب الفاء",f:"... + فـ + قد / السين / سوف + فعل",ex:["إذا قُتلتَ في سبيل الله [فـ]قد نلتَ الشهادةَ","ومَن كان حريصاً على صلاح الأمة [فـ]سيسعى إلى إصلاحها"]}],
+taajjub:[{n:"ما أفعلَه!",w:"ما نكرة تامة مبتدأ، وأفعلَ فعل ماضٍ، والمتعجَّب منه مفعول به",f:"ما + أفعلَ + المتعجَّب منه منصوب",ex:["[ما] أوسعَ شبكةَ الإنترنتِ!","ما أسرعَ انتشارَ شبكةِ الإنترنتِ!","ما أجملَ اخضرارَ الزرعِ!"]},{n:"أفعِلْ به!",w:"معناه التعجب وصورته صورة الأمر، والباء حرف جر زائد",f:"أفعِلْ + بـ + المتعجَّب منه مجرور لفظاً",ex:["[أعظِمْ] بخدمةِ هذه الشبكةِ!","أجمِلْ باخضرارِ الزرعِ!"]},{n:"التعجب من غير الثلاثي",w:"نأتي بـ «أشدّ/أحسن/أكثر» ثم مصدر الفعل",f:"ما + أشدَّ + مصدر الفعل",ex:["ما أسوأَ ألّا ننتفعَ بمعطياتِ هذه الثورةِ!","ما أحسنَ أن يُربّى أطفالُنا على الفطرةِ السويةِ!"]}],
+madh:[{n:"نعمَ",w:"فعل ماضٍ جامد للمدح، فاعله معرّف بأل ثم المخصوص",f:"نعمَ + فاعل بأل + المخصوص بالمدح",o:["نعم","بئس","حبذا","لا حبذا"],ex:["[نعم] شعيرةُ الحجِّ","نعمَ الخُلُقُ الصدقُ"]},{n:"بئسَ",w:"فعل ماضٍ جامد للذم",f:"بئسَ + فاعل + المخصوص بالذم",o:["نعم","بئس","حبذا","لا حبذا"],ex:["[بئس] جارُ المرءِ الغدّارُ","بئسَ ما تسمعُه النميمةُ"]},{n:"حبّذا",w:"للمدح، وبعدها المخصوص مباشرة",f:"حبّذا + المخصوص بالمدح",o:["نعم","بئس","حبذا","لا حبذا"],ex:["[حبذا] التآخي"]},{n:"لا حبّذا",w:"للذم، وبعدها المخصوص مباشرة",f:"لا حبّذا + المخصوص بالذم",o:["نعم","بئس","حبذا","لا حبذا"],ex:["[لا حبذا] التباغضُ"]}],
+ighra:[{n:"الإغراء",w:"حثّ على أمر محمود، والمغرى به مفعول به لفعل محذوف تقديره «الزمْ»",f:"المغرى به (غالباً مكرر) ← الزمْ",ex:["[العلمَ] العلمَ","العلمَ والخُلُقَ الحسنَ","كتابَك كتابَك"]},{n:"التحذير بتكرار المحذَّر منه",w:"تقديره «احذرْ»",f:"المحذَّر منه + تكرار ← احذرْ",ex:["[الجهلَ] الجهلَ","الجهلَ والتعصبَ"]},{n:"التحذير بـ «إياك»",w:"إياك مفعول به لفعل محذوف، وبعدها المحذَّر منه",f:"إياكَ + المحذَّر منه / إياكَ إياكَ و + المحذَّر منه",ex:["[إياكَ] الجهلَ","إياكَ إياكَ والجهلَ"]}]};
+const tH=l=>"<h2>🧰 الأدوات واحدةً واحدة</h2>"+T[l.id].map((c,k)=>{const u=s=>s.replace(/\[(.+?)\]/g,"<u><b>$1</b></u>");return `<div class="box" style="--c:${l.c}"><h3>${c.n}</h3><p>${c.w}</p><p>🧩 <b>القالب:</b> ${c.f}</p>${c.ex.map(e=>`<p>▫️ ${u(e)}</p>`).join("")}${c.o?`<div class="cz" data-k="${k}"><p>🎯 اختر الأداة: ${c.ex[0].replace(/\[(.+?)\]/,"____")}</p>${c.o.map(o=>`<button class="opt" style="display:inline-block;width:auto;margin:3px" data-o="${o}">${o}</button>`).join("")}</div>`:""}</div>`}).join("");
+function tInit(l){document.querySelectorAll(".cz").forEach(d=>{const c=T[l.id][+d.dataset.k],a=c.ex[0].match(/\[(.+?)\]/)[1];d.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const v=b.dataset.o===a;b.classList.add(v?"good":"bad");if(v)d.querySelectorAll(".opt").forEach(x=>x.onclick=null)})})}
+const xH=l=>{const x=X[l.id];return `<div class="box" style="--c:${l.c}"><h2>💡 افهمها بصورة</h2><p>${x.s}</p><p>⚠️ <b>خطأ شائع:</b> ${x.e}</p><p>🧠 <b>حيلة للحفظ:</b> ${x.h}</p></div><h2>⚡ صح أم خطأ؟</h2>`+x.tf.map((t,k)=>`<div class="box tf" data-k="${k}"><b>${t[0]}</b><button class="opt" data-v="1">صح</button><button class="opt" data-v="0">خطأ</button><div class="why"></div></div>`).join("")};
+function xInit(l){document.querySelectorAll(".tf").forEach(d=>{const t=X[l.id].tf[+d.dataset.k];d.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;const v=b.dataset.v==="1";b.classList.add(v===t[1]?"good":"bad");const w=d.querySelector(".why");w.textContent=(v===t[1]?"✅ ":"❌ ")+t[2];w.classList.add("s")})})}
+function pool(ids){const P=[];L.filter(l=>ids.includes(l.id)).forEach(l=>{l.q.forEach(q=>P.push({l:l,q:q[0],o:q[1],a:q[2],w:q[3]}));(l.bk||[]).filter(x=>x.t).forEach(x=>P.push({l:l,q:x.t,o:x.o,a:x.a,w:x.w}));X[l.id].tf.forEach(t=>P.push({l:l,q:"صح أم خطأ؟ "+t[0],o:["صح","خطأ"],a:t[1]?0:1,w:t[2]}))});return P}
+function exam(){A.innerHTML=`<button class="btn" id="back">الرئيسية</button><h1>📝 الاختبار العام</h1><div class="box"><p>اختر الدروس:</p>${L.map(l=>`<label style="display:block"><input type="checkbox" class="cl" value="${l.id}" checked> ${l.ic} ${l.t}</label>`).join("")}<p>عدد الأسئلة: <select id="cn"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></p><button class="btn" id="go">ابدأ الاختبار</button></div>`;
+document.getElementById("back").onclick=()=>{location.hash=""};
+document.getElementById("go").onclick=()=>{const ids=[...document.querySelectorAll(".cl:checked")].map(c=>c.value);if(!ids.length)return;runEx(pool(ids).sort(()=>Math.random()-.5).slice(0,+document.getElementById("cn").value))}}
+function runEx(P){let i=0,ok=0,bad=[];delete A.dataset.d;const step=()=>{if(i>=P.length){const r=ok/P.length;A.innerHTML=`<h1>النتيجة: ${ok} من ${P.length}</h1><p class="res">${r>=.8?"🏆 ممتاز":r>=.5?"👍 جيد، راجع ما أخطأت فيه":"📚 راجع الدروس ثم أعد المحاولة"}</p>${bad.map(b=>`<div class="box" style="--c:${b.l.c}"><b>${b.l.ic} ${b.q}</b><p class="why s">${b.w}</p></div>`).join("")}<button class="btn" id="ag">اختبار جديد</button>`;document.getElementById("ag").onclick=exam;return}
+const p=P[i];A.innerHTML=`<div class="bar"><i style="width:${i/P.length*100}%"></i></div><div class="box" style="--c:${p.l.c}"><small>${p.l.ic} ${p.l.t} — سؤال ${i+1} من ${P.length}</small><br><b>${p.q}</b>${p.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}<div class="why"></div><div id="nx"></div></div>`;
+const bs=A.querySelectorAll(".opt");bs.forEach(b=>b.onclick=()=>{if(A.dataset.d==i)return;A.dataset.d=i;const j=+b.dataset.j,w=A.querySelector(".why");bs[p.a].classList.add("good");if(j===p.a)ok++;else{b.classList.add("bad");bad.push(p)}w.textContent=(j===p.a?"✅ ":"❌ ")+p.w;w.classList.add("s");A.querySelector("#nx").innerHTML=`<button class="btn" id="nb">${i+1<P.length?"التالي":"النتيجة"}</button>`;A.querySelector("#nb").onclick=()=>{i++;step()}})};step()}
+const G=["بعد الكلام التام المثبت يُنصب المستثنى وجوباً.","ما بعد «غير» و«سوى» مجرور دائماً بالإضافة.","المنادى المفرد المعرفة مبني على ما يُرفع به، وغيره منصوب.","أداة الشرط الجازمة تجزم الفعلين: الشرط والجواب.","إذا لم يصلح الجواب أن يكون فعل شرط فالفاء واجبة.","التعجب: ما + أفعلَ + المتعجَّب منه منصوب.","بعد نعمَ وبئسَ: فاعل ثم مخصوص بالمدح أو الذم.","في الإغراء والتحذير الفعل محذوف وجوباً: الزمْ / احذرْ."];
+let S={};try{S=JSON.parse(localStorage.getItem("nahw9")||"{}")}catch(e){}
+const sv=()=>{try{localStorage.setItem("nahw9",JSON.stringify(S))}catch(e){}};
+const A=document.getElementById("app");
+const done=()=>L.filter(l=>S[l.id]>=2).length;
+function home(){
+A.innerHTML=`<header class="hero"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l11 27 29-8-8 29 27 11-27 11 8 29-29-8-11 27-11-27-29 8 8-29L2 50l27-11-8-29 29 8z"/><circle cx="50" cy="50" r="14"/></svg><h1>النحو والصرف</h1><p class="sub">الصف التاسع · الجزء الأول</p><div class="orn"><i></i><b>✦</b><i></i></div></header><p>ثمانية دروس، لكل درس ختم يُفتح بإتقانه.</p>
+<div class="bar" role="progressbar" aria-valuenow="${done()}" aria-valuemax="8"><i style="width:${done()/8*100}%"></i></div><p>أتممتَ ${done()} من 8</p><button class="btn" id="exm">📝 الاختبار العام</button>
+<div class="grid">${L.map(l=>`<button class="tile ${S[l.id]>=2?"on":""}" style="--c:${l.c}" data-id="${l.id}"><div class="seal">${l.ic}</div><h3>${l.t}</h3><small>${l.n}</small></button>`).join("")}</div>
+<div class="box"><h2>🗺️ خريطة الكتاب</h2><div id="hm"></div></div> 
+<div class="box gold"><h2>✨ القواعد العامة</h2><ol>${G.map(g=>`<li>${g}</li>`).join("")}</ol></div>`;
+A.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});document.getElementById("exm").onclick=()=>{location.hash="exam"};homeMapInit();tilt();}
+function lesson(l,i){
+A.innerHTML=`<button class="btn" id="back">الرئيسية</button>
+<div style="--c:${l.c}"><div class="seal" style="${S[l.id]>=2?"filter:none":""}">${l.ic}</div><h1>${l.t}</h1><p>${l.n}</p>
+<div class="box rule"><h3>القاعدة العامة</h3>${l.rule}</div>${tH(l)}${xH(l)}
+<h2>🗺️ خريطة الدرس</h2>${svgMapH(l)}${stageH(l)}
+<h2>أمثلة (اضغط لتكشف الإعراب)</h2>${l.ex.map(e=>`<button class="ex">${e[0]}<em>${e[1]}</em></button>`).join("")}
+${l.bk?bkH(l):""}<h2>🎯 اختبر نفسك</h2><div id="qs"></div><p class="res" id="res"></p><div id="nx"></div></div>`;
+A.querySelectorAll(".ex").forEach(b=>b.onclick=()=>b.classList.toggle("o"));bkInit(l);xInit(l);tInit(l);mapInit(l);stageInit(l);
+document.getElementById("back").onclick=()=>{location.hash=""};
+let ok=0,an=0;const qs=document.getElementById("qs");
+l.q.forEach((q,k)=>{const d=document.createElement("div");d.className="box";d.innerHTML=`<b>${q[0]}</b>${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}<div class="why"></div>`;
+d.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;an++;const j=+b.dataset.j;const w=d.querySelector(".why");
+d.querySelectorAll(".opt")[q[2]].classList.add("good");if(j===q[2])ok++;else b.classList.add("bad");
+w.textContent=(j===q[2]?"✅ أحسنت. ":"❌ ")+q[3];w.classList.add("s");
+if(an===l.q.length){const r=document.getElementById("res");S[l.id]=Math.max(S[l.id]||0,ok);sv();
+r.textContent=ok>=2?"🏅 فُتح ختم «"+l.n+"»!":"أعد المحاولة لفتح الختم ("+ok+" من "+an+")";
+const n=L[i+1];document.getElementById("nx").innerHTML=(ok<an?`<button class="btn" id="rt">أعد الاختبار</button> `:"")+(n?`<button class="btn" id="nt">الدرس التالي: ${n.t}</button>`:"");
+const rt=document.getElementById("rt");if(rt)rt.onclick=()=>lesson(l,i);const nt=document.getElementById("nt");if(nt)nt.onclick=()=>{location.hash=n.id};}});
+qs.appendChild(d);});scrollTo(0,0);}
+function bkH(l){return "<h2>📖 تمارين الكتاب بحلولها</h2>"+l.bk.map((x,k)=>x.t?`<div class="box bq" data-k="${k}"><b>${x.t}</b>${x.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}<div class="why"></div></div>`:x.k?`<div class="box bt" data-k="${k}"><b>${x.q}</b><p class="why s">اضغط أولاً على المستثنى، ثم على المستثنى منه.</p><div>${x.k.map((w,j)=>`<button class="opt tk" style="display:inline-block;width:auto;margin:3px" data-j="${j}">${w}</button>`).join("")}</div><div class="why fb"></div></div>`:`<button class="ex">${x.p}<em>${x.r}</em></button>`).join("")}
+function bkInit(l){if(!l.bk)return;
+document.querySelectorAll(".bq").forEach(d=>{const x=l.bk[+d.dataset.k];d.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;const j=+b.dataset.j,w=d.querySelector(".why");d.querySelectorAll(".opt")[x.a].classList.add("good");if(j!==x.a)b.classList.add("bad");w.textContent=(j===x.a?"✅ ":"❌ ")+x.w;w.classList.add("s")})});
+document.querySelectorAll(".bt").forEach(d=>{const x=l.bk[+d.dataset.k],p=[],bs=d.querySelectorAll(".tk"),w=d.querySelector(".fb");bs.forEach(b=>b.onclick=()=>{if(p.length>1||p.includes(+b.dataset.j))return;p.push(+b.dataset.j);b.style.outline="3px solid currentColor";if(p.length===2){const g=p[0]===x.a[0]&&p[1]===x.a[1];bs.forEach(c=>{c.style.outline=""});bs[x.a[0]].classList.add("good");bs[x.a[1]].classList.add("good");w.textContent=(g?"✅ أحسنت. ":"❌ الصحيح مظلل. ")+x.w;w.classList.add("s")}})})}
+
+const ROLES={fil:"فعل",adat:"أداة",mn:"مستثنى منه",mst:"مستثنى",mi:"مضاف إليه",nd:"منادى",sh:"فعل الشرط",jw:"جواب الشرط",rb:"رابط",mb:"مبتدأ",kh:"خبر",mf:"مفعول به",fl:"فاعل",mk:"المخصوص",mg:"المغرى به",tk:"تكرار"};
+const SC={ila:[["نجحَ","fil"],["الطلابُ","mn"],["إلا","adat"],["كسولاً","mst"]],
+ghayr:[["حضرَ","fil"],["الطلابُ","mn"],["غيرَ","mst"],["زيدٍ","mi"]],
+nida:[["يا","adat"],["عبدَ","nd"],["اللهِ","mi"]],
+shart:[["إنْ","adat"],["تجتهدْ","sh"],["تنجحْ","jw"]],
+fa:[["إنْ","adat"],["تجتهدْ","sh"],["فـ","rb"],["أنتَ","mb"],["ناجحٌ","kh"]],
+taajjub:[["ما","adat"],["أجملَ","fil"],["السماءَ","mf"]],
+madh:[["نعمَ","fil"],["الخُلُقُ","fl"],["الصدقُ","mk"]],
+ighra:[["العلمَ","mg"],["العلمَ","tk"]]};
+const MX={ila:[0,1,2],ghayr:[0,null,1],nida:[0,1,null],shart:[0,0,0],fa:[0,2,1],taajjub:[0,1,2],madh:[0,1,2],ighra:[0,1,2]};
+function svgM(items,c,label,W){const n=items.length,xs=items.map((_,i)=>W/n*(i+.5)),nw=Math.min(200,W/n-14),cx=W/2;
+return `<svg class="svgm" viewBox="0 0 ${W} 250" role="group" aria-label="${label}" style="--c:${c}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e8a65"/><stop offset="1" stop-color="#065f46"/></linearGradient></defs>`+xs.map(x=>`<path d="M${cx} 66C${cx} 120 ${x} 100 ${x} 150"/>`).join("")+`<g class="rt"><rect x="${cx-110}" y="22" width="220" height="46" rx="23"/><text x="${cx}" y="52">${label.replace("خريطة ذهنية: ","")}</text></g>`+items.map((t,i)=>`<g class="sn" data-i="${i}" tabindex="0" role="button" aria-pressed="false" aria-label="${t}"><rect x="${xs[i]-nw/2}" y="150" width="${nw}" height="64" rx="14"/><text x="${xs[i]}" y="188">${t}</text></g>`).join("")+`</svg>`}
+function nodeBind(root,fn){const gs=[...root.querySelectorAll(".sn")];const pick=g=>{gs.forEach(x=>x.setAttribute("aria-pressed",x===g));fn(+g.dataset.i)};gs.forEach(g=>{g.onclick=()=>pick(g);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(g)}}});return pick}
+const svgMapH=l=>`<div id="lm">${svgM(l.m[1].map(x=>x[0]),l.c,"خريطة ذهنية: "+l.m[0],720)}<div class="mp" id="mp" style="--c:${l.c}" aria-live="polite">اضغط عقدة لترى شرحها ومثالها.</div></div>`;
+function mapInit(l){const r=document.getElementById("lm"),mp=document.getElementById("mp"),pick=nodeBind(r,i=>{const x=l.m[1][i],k=MX[l.id][i],e=k!=null?l.ex[k]:null;mp.innerHTML=`<b>${x[0]}:</b> ${x[1]}`+(e?`<div class="ar">${e[0]}</div><small>${e[1]}</small>`:`<div><small>لا مثال مرتبط بهذه العقدة في أمثلة الدرس الحالية.</small></div>`)});pick(r.querySelector(".sn"))}
+const keyH=()=>`<div class="key" aria-label="مفتاح الألوان">`+Object.keys(ROLES).map(k=>`<span class="w ${k}" style="animation:none;padding:0 8px">${ROLES[k]}</span>`).join("")+`</div>`;
+const stageH=l=>`<h2>🎭 مسرح الجملة</h2><div class="stage" id="stg" aria-label="تحليل الجملة"></div><button class="btn" id="rp">▶ أعد العرض</button>${keyH()}<small>تحليل الأدوار هنا إضافة تدريبية على مثال الدرس، يُراجعه المعلم.</small>`;
+function stageInit(l){const s=document.getElementById("stg"),draw=()=>{s.innerHTML=SC[l.id].map((w,i)=>`<span class="w ${w[1]}" style="--d:${i*.3}s"><b>${w[0]}</b><i>${ROLES[w[1]]}</i></span>`).join("")};draw();document.getElementById("rp").onclick=draw}
+function tilt(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;document.querySelectorAll(".tile").forEach(t=>{t.onpointermove=e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.setProperty("--ry",((.5-x)*16)+"deg");t.style.setProperty("--rx",((y-.5)*16)+"deg");t.style.setProperty("--mx",x*100+"%");t.style.setProperty("--my",y*100+"%");t.style.setProperty("--sh",1)};t.onpointerleave=()=>{["--rx","--ry","--sh"].forEach(k=>t.style.removeProperty(k))}})}
+function homeMapInit(){const g=[["الاستثناء","ila"],["النداء","nida"],["الشرط","shart"],["الأساليب","taajjub"]],r=document.getElementById("hm");r.innerHTML=svgM(g.map(x=>x[0]),"#065f46","خريطة ذهنية: الجملة العربية",720);nodeBind(r,i=>{location.hash=g[i][1]})}
+function route(){const h=location.hash.slice(1),i=L.findIndex(l=>l.id===h);i>=0?lesson(L[i],i):h==="exam"?exam():home()}
+addEventListener("hashchange",route);route();
+</script></body></html>

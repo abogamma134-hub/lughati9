@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>الدليل التعليمي وبنك الأسئلة التفاعلي في قواعد الإملاء — الصف التاسع (الجزء الأول)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta style palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card-featured-border: #c98a6b;
+      --surface-badge-border: #b5d6c9;
+      --button-secondary-border: #c4b29e;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+
+      --primary: #b84a24;
+      --primary-hover: #9c3b1a;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae8e8;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #1d6356;
+      --positive-container: #e1efe9;
+      --warning: #8f6524;
+      --warning-container: #f7eedb;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Amiri', 'IBM Plex Sans Arabic', serif;
+      --font-body: 'IBM Plex Sans Arabic', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+      --focus-ring: 0 0 0 3px var(--background), 0 0 0 5px var(--focus);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-block {
+      padding-block: var(--space-xl) var(--space-lg);
+      border-bottom: var(--warm-hairline);
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--surface-badge-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--secondary);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 8px;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg);
+      line-height: 1.65;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Riad Arch Summary Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--surface-card-featured-border);
+    }
+    .arch-unit-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .arch-title {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.35;
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Quick Nav & Progress Strip */
+    .control-bar {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .progress-pill {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--surface-badge-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Rule Sections */
+    .rule-section {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+    .section-header {
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-kicker {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    .mastery-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--button-secondary-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mastery-toggle[aria-pressed="true"] {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .rule-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .rule-card:last-child {
+      margin-bottom: 0;
+    }
+    .rule-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .rule-card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-primary-container);
+    }
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--surface-badge-border);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-terracotta {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--surface-card-featured-border);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .rule-prose {
+      max-width: 72ch;
+      margin: 0 0 var(--space-md);
+    }
+    .rule-list {
+      margin: 0 0 var(--space-md);
+      padding-right: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .alert-box {
+      background: var(--warning-container);
+      border-right: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-block: var(--space-md);
+      font-size: 0.95rem;
+    }
+    .alert-box strong {
+      color: var(--on-primary-container);
+    }
+
+    /* Highlighted Spelling Witness */
+    mark.orth {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+    }
+    mark.orth-green {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      border-bottom: 2px solid var(--tertiary);
+    }
+
+    /* Witness / Evidence Grid (5x examples) */
+    .evidence-heading {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: var(--space-md) 0 var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .evidence-item {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .evidence-source {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .evidence-text {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .evidence-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-xs);
+    }
+
+    /* Comparison Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-block: var(--space-md);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.95rem;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Interactive Question Bank */
+    .quiz-section {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-surface);
+      border-color: var(--button-secondary-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    .quiz-block {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .quiz-block-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+      color: var(--primary);
+    }
+    .quiz-block-desc {
+      margin: 0 0 var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    .q-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .q-stem {
+      font-weight: 600;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .q-num {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-sm);
+      font-size: var(--label-size);
+      margin-left: var(--space-sm);
+    }
+
+    /* MCQ Options */
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .mcq-opt {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: right;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .mcq-opt:hover {
+      background: var(--primary-container);
+    }
+    .mcq-opt.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .mcq-opt.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .feedback-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .feedback-box.is-visible { display: block; }
+    .feedback-box.is-correct {
+      background: var(--positive-container);
+      color: var(--on-tertiary-container);
+      border-right: 3px solid var(--positive);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-right: 3px solid var(--error);
+    }
+    .feedback-box.is-neutral {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-right: 3px solid var(--primary);
+    }
+
+    /* Input fields */
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+    .select-input {
+      padding-left: var(--space-xl);
+    }
+
+    /* Interactive Proofreading Paragraph */
+    .paragraph-lab {
+      background: var(--background);
+      border: 2px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 2.1;
+    }
+    .err-token {
+      background: var(--warning-container);
+      border-bottom: 2px dotted var(--primary);
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--on-surface);
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+    .err-token.is-fixed {
+      background: var(--positive-container);
+      border-bottom: 2px solid var(--positive);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+
+    /* Filter row */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .solution-drawer {
+      margin-top: var(--space-sm);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-right: 4px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+    }
+    .solution-drawer.is-open { display: block; }
+
+    .answer-key-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .answer-key-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding-block: var(--space-xl) var(--space-lg);
+      border-top: var(--warm-hairline);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-lg); }
+      .rule-section, .quiz-section { padding: var(--space-md); }
+      .rule-card, .quiz-block { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="hero-block">
+      <div class="hero-kicker">
+        <span>منهج اللغة العربية — الصف التاسع الأساسي (الجزء الأول)</span>
+      </div>
+      <h1 class="hero-title">الدليل المرجعي الشامل وبنك الأسئلة التفاعلي في <em>قواعد الإملاء</em></h1>
+      <p class="hero-lede">
+        مرجعٌ تعليميٌّ متكاملٌ يشرحُ جميعَ دروسِ الإملاءِ المقرّرةِ في الوحداتِ (٢، ٣، ٤، ٥، ٦، ٨، ١٠) من كتابِ اللغةِ العربيةِ للصفِّ التاسعِ، معزّزاً بخمسةِ أضعافٍ من الشواهدِ القرآنيةِ والشعريةِ والأمثالِ العربيةِ الموثّقةِ، وبنكِ أسئلةٍ متدرّجٍ ومفتاحِ حلولٍ نموذجيٍّ مفصّلٍ.
+      </p>
+
+      <div class="ornament-rule">◆ خريطة القواعد الإملائية الخمس ◆</div>
+
+      <div class="arch-grid">
+        <a href="#sec-1" class="arch-card is-featured">
+          <span class="arch-unit-tag">الوحدتان ٢ و ٣</span>
+          <h2 class="arch-title">الحذف في أول الكلمة</h2>
+          <span class="arch-caption">ابن وابنة · البسملة · أل بعد اللام</span>
+        </a>
+        <a href="#sec-2" class="arch-card">
+          <span class="arch-unit-tag">الوحدتان ٤ و ٥</span>
+          <h2 class="arch-title">الحذف في وسط الكلمة</h2>
+          <span class="arch-caption">لفظ الجلالة · الإشارة · لكنْ وطه</span>
+        </a>
+        <a href="#sec-3" class="arch-card">
+          <span class="arch-unit-tag">الوحدة ٦</span>
+          <h2 class="arch-title">الحذف في آخر الكلمة</h2>
+          <span class="arch-caption">ما الاستفهامية · المنقوص · العلة</span>
+        </a>
+        <a href="#sec-4" class="arch-card">
+          <span class="arch-unit-tag">الوحدة ٨</span>
+          <h2 class="arch-title">زيادة الألف والواو</h2>
+          <span class="arch-caption">الفارقة · التنوين · مائة · عمرو</span>
+        </a>
+        <a href="#sec-5" class="arch-card">
+          <span class="arch-unit-tag">الوحدة ١٠</span>
+          <h2 class="arch-title">وصل «ما» بما قبلها</h2>
+          <span class="arch-caption">الكافة · الشرطية · الموصولة</span>
+        </a>
+      </div>
+    </header>
+
+    <nav class="control-bar" aria-label="التنقل السريع وحالة الإتقان">
+      <div class="nav-pills">
+        <a class="nav-pill" href="#sec-1">١. أول الكلمة</a>
+        <a class="nav-pill" href="#sec-2">٢. وسط الكلمة</a>
+        <a class="nav-pill" href="#sec-3">٣. آخر الكلمة</a>
+        <a class="nav-pill" href="#sec-4">٤. الزيادة</a>
+        <a class="nav-pill" href="#sec-5">٥. وصل «ما»</a>
+        <a class="nav-pill" href="#sec-compare">جدول المقارنة</a>
+        <a class="nav-pill" href="#quiz-bank">بنك الأسئلة (٥٤ سؤالاً)</a>
+        <a class="nav-pill" href="#answer-key">مفتاح الحلول</a>
+      </div>
+      <div class="progress-summary">
+        <span class="progress-pill" id="mastery-counter">الوحدات المتقنة: ٠ / ٥</span>
+        <span class="progress-pill" id="score-counter">رصيد الاختيار المتعدد: ٠ / ١٥</span>
+      </div>
+    </nav>
+
+    <!-- SECTION 1 -->
+    <section id="sec-1" class="rule-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">الوحدتان الثانية والثالثة · الحذف الابتدائي</span>
+          <h2 class="section-title">أولاً: الحذف في أول الكلمة</h2>
+        </div>
+        <button type="button" class="mastery-toggle" data-unit="u1" aria-pressed="false" onclick="toggleUnitMastery('u1', this)">
+          تحديد الوحدة كمتقنة
+        </button>
+      </div>
+
+      <!-- Rule 1.1 -->
+      <article class="rule-card">
+        <div class="rule-card-head">
+          <h3 class="rule-card-title">١. حذف همزة الوصل من كلمتي (ابن / ابنة)</h3>
+          <span class="badge-emerald">قاعدة قياسية دقيقة</span>
+        </div>
+        <p class="rule-prose">
+          تُحذَفُ همزةُ الوصلِ من أوّلِ كلمتَي <strong>(ابن / ابنة)</strong> خطّاً وتبقى في النطقِ عند الدَّرجِ في موضعينِ رئيسيَّينِ:
+        </p>
+        <ul class="rule-list">
+          <li><strong>أ) وقوعُهما بينَ علمَينِ ثانيهما أبٌ للأولِ</strong> (مباشرٌ، أو أمٌّ مشهورةٌ كابن مريم)، بشرطِ أنْ تقعَ الكلمةُ <strong>نعتاً مفرداً</strong> لا خبراً، وألّا تقعَ في أوّلِ السطرِ، وألّا تُثنّى (ابنان).</li>
+          <li><strong>ب) سبقُهما بـ (يا) النداءِ</strong> أو <strong>همزةِ الاستفهامِ</strong>، نحو: <em>يا بنَ اليمنِ</em>، <em>أبْنُك هذا؟</em> (وفي «يا» تكتب في الكتاب المدرسي <em>يا بنَ</em> ووردت في التدريب كذلك مصحَّحةً بحذف الألف).</li>
+        </ul>
+        <div class="alert-box">
+          <strong>تنبيهٌ امتحانيٌّ مهمٌّ:</strong> إذا جاءت كلمةُ (ابن) <strong>خبراً</strong> وليست نعتاً، أو وقعت في أول السطر، أو لم يكن الثاني أباً للأول، أو جاءت بعد (بنت) غير مبدوءة بهمزة أصلاً — وجب إثباتُ همزةِ (ابن). لاحظ الفرق في الآية: ﴿المسيحُ عيسى <mark class="orth">ابنُ</mark> مريمَ﴾ (ثبتت الألف عند من جعلها خبراً أو في الرسم المصحفي الخاص، بينما في القاعدة الإملائية القياسية إذا كانت خبراً نحو: «إنَّ عيسى <strong>ابنُ</strong> مريمَ رسولُ الله» تثبت الألف لأنها خبرُ إنَّ، وإذا كانت نعتاً بين علمين نحو «خالد <mark class="orth">بن</mark> الوليد» حُذفت).
+        </div>
+
+        <div class="evidence-heading">◆ الشواهد والأمثلة الموثّقة (الكتاب المدرسي + ٥ أضعاف إضافية)</div>
+        <div class="evidence-grid">
+          <div class="evidence-item">
+            <span class="evidence-source">مثال الكتاب المدرسي</span>
+            <p class="evidence-text">عائشةُ <mark class="orth">بنتُ</mark> أبي بكرٍ الصدّيقِ أمُّ المؤمنين، وخالدُ <mark class="orth">بنُ</mark> الوليدِ سيفُ اللهِ المسلولُ.</p>
+            <p class="evidence-note">وقعت (بنت/بن) بين علمين ثانيهما أبٌ للأول وجاءت نعتاً غير واقعة أول السطر.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">تدريب الكتاب المدرسي</span>
+            <p class="evidence-text">أُلقي يوسفُ <mark class="orth">بنُ</mark> يعقوبَ في الجبِّ. / يا <mark class="orth">بنَ</mark> اليمنِ احذرِ الغزوَ الفكريَّ.</p>
+            <p class="evidence-note">تصحيح الكتاب: «بنُ يعقوب» لحذف الألف بين علمين، و«يا بنَ اليمن» لسبقها بـ(يا) النداء.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — البقرة ٢٥٢ / آل عمران</span>
+            <p class="evidence-text">﴿تِلْكَ آيَاتُ اللَّهِ نَتْلُوهَا عَلَيْكَ بِالْحَقِّ﴾ وقولُه تعالى في وصف يحيى ومريم: ﴿يَا مَرْيَمُ﴾ و﴿يَا <mark class="orth">ابْنَ</mark> أُمَّ﴾ (إثبات الألف)، وفي الأعراف: ﴿قَالَ <mark class="orth">ابْنَ</mark> أُمَّ إِنَّ الْقَوْمَ اسْتَضْعَفُونِي﴾ مقابل ﴿يَ<mark class="orth">بْنَؤُمَّ</mark> لَا تَأْخُذْ بِلِحْيَتِي﴾ في طه.</p>
+            <p class="evidence-note">يُظهر القرآنُ الفرقَ الدقيقَ بين النداء المتصل بـ(يا) في طه (حذف ألف ابن) و(ابنَ أمَّ) بلا ياء نداء في الأعراف (ثبتت الألف).</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">السيرة النبوية والتاريخ الإسلامي</span>
+            <p class="evidence-text">محمدُ <mark class="orth">بنُ</mark> إدريسَ الشافعيُّ — المذكور في الوحدة الثامنة — التقى نسبُه بنسبِ عبدِ منافِ <mark class="orth">بنِ</mark> قصيٍّ.</p>
+            <p class="evidence-note">كلُّ (بن) بين علمين متواليين ثانيهما أبٌ للأول تُحذف همزتها وصلاً.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — المتنبي</span>
+            <p class="evidence-text">يا <mark class="orth">بنَ</mark> الذي دانتْ لهُ الدُّنيا معاً * ما زلتَ تعلو في المكارمِ والعلا</p>
+            <p class="evidence-note">حُذفت همزة (ابن) لوقوعها مباشرة بعد (يا) النداء.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — حسّان بن ثابت</span>
+            <p class="evidence-text">إنَّ الذَّوائبَ من فِهْرٍ وإخوتهمْ * قد بيَّنوا سنّةً للناسِ تُتَّبَعُ (قالها <mark class="orth">حسّانُ بنُ ثابتٍ</mark>).</p>
+            <p class="evidence-note">مثالٌ حيٌّ على حذف همزة (ابن) بين اسم الشاعر واسم أبيه.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">حِكم وأمثال وتفريقٌ نحوي</span>
+            <p class="evidence-text">تُحذف في: «عمرُ <mark class="orth">بنُ</mark> الخطّابِ عادِلٌ»، وتثبتُ في: «كان زيدٌ <mark class="orth-green">ابنَ</mark> عليٍّ» (لأنها خبر كان لا نعت).</p>
+            <p class="evidence-note">الخبريةُ تمنع الحذف، والنعتيةُ بين علمين توجبه.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Rule 1.2 & 1.3 -->
+      <article class="rule-card">
+        <div class="rule-card-head">
+          <h3 class="rule-card-title">٢. حذف همزة (اسم) في البسملة، وحذف همزة (أل) بعد لام الجر</h3>
+          <span class="badge-emerald">الكتابة المختصرة</span>
+        </div>
+        <ul class="rule-list">
+          <li><strong>أ) كلمة (اسم):</strong> تُحذَفُ همزةُ الوصلِ من (اسم) إذا دخلت عليها الباءُ في <strong>البسملةِ التامةِ الكاملةِ</strong> فقط: <mark class="orth">بسمِ اللهِ الرحمنِ الرحيمِ</mark>. وتثبتُ إذا نَقَصَتْ (باسمِ اللهِ)، أو أُضيفت لغيرِ لفظِ الجلالةِ (باسمِ الشعبِ)، أو غيّرنا حرفَ الجرِّ (لاسمِ اللهِ).</li>
+          <li><strong>ب) (أل) التعريفِ بعدَ اللامِ:</strong> تُحذَفُ همزةُ الوصلِ من (أل) إذا دخلت عليها <strong>لامُ الجرِّ</strong> أو <strong>لامُ الابتداءِ</strong>؛ نحو: <mark class="orth">لِلُّغةِ</mark>، <mark class="orth">لِلْعِلمِ</mark>. فإذا كان الاسمُ نفسُه مبدوءاً بلامٍ (الليل، اللسان، اللغة) حُذِفَتْ ألفُ (أل) ولامُها في النطق مع إدغام اللامين فتُكتب بلامين فقط كراهةَ اجتماعِ ثلاثِ لاماتٍ: <mark class="orth">لِلَّيلِ</mark>، <mark class="orth">لِلُّغةِ</mark>، <mark class="orth">لِلَّذينَ</mark>.</li>
+        </ul>
+
+        <div class="evidence-heading">◆ الشواهد والأمثلة الموثّقة (الكتاب المدرسي + ٥ أضعاف إضافية)</div>
+        <div class="evidence-grid">
+          <div class="evidence-item">
+            <span class="evidence-source">مثال الكتاب المدرسي (النص والقاعدة)</span>
+            <p class="evidence-text"><mark class="orth">بسمِ</mark> اللهِ الرحمنِ الرحيمِ · ول<mark class="orth">لّغةِ</mark> العربيةِ مكانةٌ ساميةٌ.</p>
+            <p class="evidence-note">وردت «بسم» في البسملة الكاملة و«للّغة» في أمثلة الإيضاح بالكتاب المدرسي.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — سورة النمل ٣٠</span>
+            <p class="evidence-text">﴿إِنَّهُ مِن سُلَيْمَانَ وَإِنَّهُ <mark class="orth">بِسْمِ</mark> اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ﴾.</p>
+            <p class="evidence-note">البسملة كاملةٌ في الآية فحُذفت ألف (اسم) ورُسمت (بسم).</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — سورة العلق ١ وهود ٤١</span>
+            <p class="evidence-text">﴿اقْرَأْ <mark class="orth-green">بِاسْمِ</mark> رَبِّكَ الَّذِي خَلَقَ﴾ و﴿وَقَالَ ارْكَبُوا فِيهَا <mark class="orth-green">بِاسْمِ</mark> اللَّهِ مَجْرَاهَا وَمُرْسَاهَا﴾.</p>
+            <p class="evidence-note">أُثبتت الألف في (باسم) لأن البسملة هنا غير مكتملةٍ.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — يونس ٢٦ والضحى ٢</span>
+            <p class="evidence-text">﴿<mark class="orth">لِلَّذِينَ</mark> أَحْسَنُوا الْحُسْنَىٰ وَزِيَادَةٌ﴾ · وقوله: «<mark class="orth">لِلْمُتَّقِينَ</mark> فوزٌ» · و«أعددتُ <mark class="orth">لِلَّيلِ</mark> مسامرةً».</p>
+            <p class="evidence-note">حُذفت همزة (أل) لدخول لام الجر على المعرّف بـ(أل).</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — أحمد شوقي</span>
+            <p class="evidence-text">قُمْ <mark class="orth">لِلْمُعَلِّمِ</mark> وَفِّهِ التَّبجيلا * كادَ المعلمُ أنْ يكونَ رسولا</p>
+            <p class="evidence-note">أصلها (لِـ + المعلم) فحُذفت همزة (أل) بعد دخول لام الجر.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">حِكم وأمثال عربية</span>
+            <p class="evidence-text"><mark class="orth">لِلْحَقِّ</mark> دولةٌ و<mark class="orth">لِلْباطلِ</mark> جولةٌ · و<mark class="orth">لِلّسانِ</mark> عثرةٌ لا تُقالُ.</p>
+            <p class="evidence-note">حذفت الألف في (للحق، للباطل) وحذفت الألف واللام الأولى في (لِلّسان) لاجتماع ثلاث لامات.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec-2" class="rule-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">الوحدتان الرابعة والخامسة · الحذف المتوسط</span>
+          <h2 class="section-title">ثانياً: الحذف في وسط الكلمة</h2>
+        </div>
+        <button type="button" class="mastery-toggle" data-unit="u2" aria-pressed="false" onclick="toggleUnitMastery('u2', this)">
+          تحديد الوحدة كمتقنة
+        </button>
+      </div>
+
+      <article class="rule-card">
+        <div class="rule-card-head">
+          <h3 class="rule-card-title">مواضع حذف الألف المتوسطة رسماً مع بقاء نطقها لفظاً</h3>
+          <span class="badge-terracotta">حذف سماعي وقياسي</span>
+        </div>
+        <p class="rule-prose">
+          تُحذَفُ ألفُ المدِّ من وسطِ بعضِ الكلماتِ اختصاراً وكثرةَ استعمالٍ وتسهيلاً للكتابةِ، مع النطقِ بها عند القراءةِ، وتنقسمُ إلى ثلاثةِ أبوابٍ:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الباب</th>
+                <th>الكلمة برسمها الصحيح</th>
+                <th>الأصل النطقي</th>
+                <th>ضابط الحذف وسببه</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>أ) الأسماء الجلالية</td>
+                <td><mark class="orth">الله، الإله، إله، الرحمن</mark></td>
+                <td>اللاه، الإلاه، إلاه، الرحمان</td>
+                <td>تُحذف من «الرحمن» بشرط أن يكون <strong>عَلَماً لله معرّفاً بـ(ال)</strong>؛ فإن نُكِّر (رحمانٌ) ثَبَتتْ ألفُه.</td>
+              </tr>
+              <tr>
+                <td>ب) أسماء الإشارة</td>
+                <td><mark class="orth">هذا، هذه، هذان، هذين، هؤلاء، ذلك، أولئك</mark></td>
+                <td>هاذا، هاذه، هاذان، هاؤلاء، ذالك، أولائك</td>
+                <td>تُحذف ألف «ها» التنبيهية من (هذا/هذه/هذان/هؤلاء)، وألف (ذا) مع اللام والكاف في (ذلك)، وألف (أولاء) إذا اتصلت بالكاف (أولئك). <em>تثبت في: هاتان، هاتين، ذاك، هنا</em>.</td>
+              </tr>
+              <tr>
+                <td>ج) كلمات وتراكيب</td>
+                <td><mark class="orth">لكنْ، لكنَّ، طه، السماوات/السموات</mark></td>
+                <td>لاكنْ، لاكنَّ، طاها، السماوات</td>
+                <td>تُحذف في (لكنْ/لكنَّ/طه) اختصاراً لكثرة الاستعمال، وفي (السموات) لتسهيل الكتابة ومنع اجتماع ألفين قبل الواو وبعدها (وفق جدول الكتاب).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="evidence-heading">◆ الشواهد والأمثلة الموثّقة (الكتاب المدرسي + ٥ أضعاف إضافية)</div>
+        <div class="evidence-grid">
+          <div class="evidence-item">
+            <span class="evidence-source">مثال الكتاب المدرسي</span>
+            <p class="evidence-text">أبدعَ التلاميذُ <mark class="orth">لكنَّ</mark> زيداً تفوّقَ عليهم · استعدَّ <mark class="orth">طه</mark> مع أبيهِ · <mark class="orth">أولئك</mark> آبائي فجئني بمثلهم.</p>
+            <p class="evidence-note">أمثلةٌ منصوصةٌ في الملخص والكتاب المدرسي (الوحدتان ٤ و٥ و٨).</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — سورة البقرة ٢ و٥</span>
+            <p class="evidence-text">﴿<mark class="orth">ذَٰلِكَ</mark> الْكِتَابُ لَا رَيْبَ ۛ فِيهِ﴾ و﴿<mark class="orth">أُولَٰئِكَ</mark> عَلَىٰ هُدًى مِّن رَّبِّهِمْ﴾.</p>
+            <p class="evidence-note">حذفت الألف وسط (ذلك) و(أولئك) مع النطق بها ممدودةً.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — سورة طه ١ والبقرة ١٦٣</span>
+            <p class="evidence-text">﴿<mark class="orth">طه</mark> ۝ مَا أَنزَلْنَا عَلَيْكَ الْقُرْآنَ لِتَشْقَىٰ﴾ و﴿وَ<mark class="orth">إِلَٰهُكُمْ</mark> <mark class="orth">إِلَٰهٌ</mark> وَاحِدٌ لَّا <mark class="orth">إِلَٰهَ</mark> إِلَّا هُوَ <mark class="orth">الرَّحْمَٰنُ</mark> الرَّحِيمُ﴾.</p>
+            <p class="evidence-note">اجتمعت فيها (طه، إله، الرحمن) وجميعها محذوفة الألف المتوسطة.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — سورة التغابن ١ والحشر ٢٣</span>
+            <p class="evidence-text">﴿يُسَبِّحُ <mark class="orth">لِلَّهِ</mark> مَا فِي <mark class="orth">السَّمَاوَاتِ</mark> وَمَا فِي الْأَرْضِ﴾ و﴿<mark class="orth">هَٰؤُلَاءِ</mark> قَوْمُنَا اتَّخَذُوا مِن دُونِهِ آلِهَةً﴾.</p>
+            <p class="evidence-note">في «لِلّهِ» حذفت همزة الوصل وألف الجلالة معاً؛ وفي «هؤلاء» حذفت ألف ها التنبيه.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — المتنبي</span>
+            <p class="evidence-text">أُحِبُّكِ يا شمسَ الزمانِ وبدرَهُ * وَإِنْ لَامَني فيكِ السُّهَا وَالفَرَاقِدُ — وقولُه: <mark class="orth">هَذي</mark> بَرَزَتْ لَنا فَهَاجَتْ رَسِيسَا * ثمَّ انْثَنَتْ وما شَفَتْنا نَسِيسَا</p>
+            <p class="evidence-note">في (هذه/هذي) و(هذان) تحذف ألف التنبيه، كما تحذف في (هذا) في قوله: <mark class="orth">هذا</mark> الذي تعرفُ البطحاءُ وطأتَهُ (للفرزدق).</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — كعب بن زهير</span>
+            <p class="evidence-text">نُبِّئْتُ أنَّ رسولَ <mark class="orth">اللهِ</mark> أوعدَني * والعفوُ عندَ رسولِ <mark class="orth">اللهِ</mark> مأمولُ</p>
+            <p class="evidence-note">حذف الألف الوسطية في لفظ الجلالة (الله) قاعدة مطّردة لا تتخلف.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">حِكم وتفريقٌ قياسي</span>
+            <p class="evidence-text">«أبٌ رحيمٌ وربٌّ <mark class="orth-green">رحمانٌ</mark>» (تثبت الألف لأنها نكرة)؛ «العقلُ زينةٌ <mark class="orth">لكنَّ</mark> الحلمَ تاجُهُ» (حُذفت في لكنَّ)؛ «<mark class="orth-green">هاتانِ</mark> المسألتانِ واضحتانِ» (تثبت الألف في المثنى المؤنث).</p>
+            <p class="evidence-note">ضبط شروط الاستثناء يمنع الخلط بين (هذان) و(هاتان)، وبين (الرحمن) و(رحمان).</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec-3" class="rule-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">الوحدة السادسة · الحذف المتطرف</span>
+          <h2 class="section-title">ثالثاً: الحذف في آخر الكلمة</h2>
+        </div>
+        <button type="button" class="mastery-toggle" data-unit="u3" aria-pressed="false" onclick="toggleUnitMastery('u3', this)">
+          تحديد الوحدة كمتقنة
+        </button>
+      </div>
+
+      <!-- 3.1 -->
+      <article class="rule-card">
+        <div class="rule-card-head">
+          <h3 class="rule-card-title">١. حذف ألف (ما) الاستفهامية بعد حروف الجر</h3>
+          <span class="badge-emerald">باب الاستفهام المجرور</span>
+        </div>
+        <p class="rule-prose">
+          إذا اتصلت <strong>(ما) الاستفهاميةُ</strong> بأحدِ حروفِ الجرِّ (عن، من، في، الباء، اللام، على، إلى، حتى، بمقتضى) <strong>حُذِفَتْ ألفُها</strong> وجوباً للتفريقِ بينَها وبينَ (ما) الموصولةِ أو المصدريةِ، ويُعَوَّضُ عنها بفتحةٍ على الميمِ، كما تُقلَبُ النونُ ميماً وتُدغَمُ في (عَمَّ، ومِمَّ)، وتُقلَبُ الألفُ المقصورةُ في (على، إلى، حتى، بمقتضى) ألفاً قائمةً عند الاتصالِ: <mark class="orth">علامَ، إلامَ، حتّامَ، بمقتضامَ</mark>.
+        </p>
+
+        <div class="evidence-heading">◆ الشواهد والأمثلة الموثّقة (الكتاب المدرسي + ٥ أضعاف إضافية)</div>
+        <div class="evidence-grid">
+          <div class="evidence-item">
+            <span class="evidence-source">أمثلة الكتاب المدرسي (الوحدة ١٠ والمراجعة)</span>
+            <p class="evidence-text"><mark class="orth">عَمَّ</mark> تسألُ؟ · <mark class="orth">مِمَّ</mark> تعاني؟ · <mark class="orth">فيمَ</mark> تفكّرُ؟ · <mark class="orth">بِمَ</mark> تستعدُّ للحجِّ؟ · <mark class="orth">لِمَ</mark> يتأخّرُ بعضُ الحجاجِ؟ · <mark class="orth">علامَ</mark> الاختلافُ؟ · <mark class="orth">إلامَ</mark> ننتظرُ؟ · <mark class="orth">حتّامَ</mark> ينصفُ المظلومُ؟ · <mark class="orth">بمقتضامَ</mark> سُفكتْ دماءُ الحجاجِ؟</p>
+            <p class="evidence-note">جميعها استفهاميةٌ مجرورةٌ حُذفت ألفها ووُصلت بما قبلها.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — سورة النبأ ١-٢ والطارق ٥</span>
+            <p class="evidence-text">﴿<mark class="orth">عَمَّ</mark> يَتَسَاءَلُونَ ۝ عَنِ النَّبَإِ الْعَظِيمِ﴾ · ﴿فَلْيَنظُرِ الْإِنسَانُ <mark class="orth">مِمَّ</mark> خُلِقَ﴾.</p>
+            <p class="evidence-note">حذف ألف (ما) الاستفهامية وإدغام نون (عن/من) في ميم (ما).</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — سورة المرسلات ٣٥ والصف ٢</span>
+            <p class="evidence-text">﴿<mark class="orth">بِمَ</mark> يَرْجِعُ الْمُرْسَلُونَ﴾ (النمل ٣٥: <mark class="orth">بِمَ</mark> يرجع المرسلون) · ﴿<mark class="orth">لِمَ</mark> تَقُولُونَ مَا لَا تَفْعَلُونَ﴾ · ﴿<mark class="orth">فِيمَ</mark> كُنتُمْ﴾.</p>
+            <p class="evidence-note">توكيد قرآني مباشر لحذف الألف بعد الباء واللام وفي.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — أبو تمام</span>
+            <p class="evidence-text"><mark class="orth">إلامَ</mark> التمادي في الضلالةِ والعمى * و<mark class="orth">حتّامَ</mark> يمضي العمرُ في اللهوِ ساهيا</p>
+            <p class="evidence-note">حُذفت الألف من (ما) الاستفهامية وقُلبت ألف (إلى، حتى) ألفاً طويلةً.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — المتنبي</span>
+            <p class="evidence-text"><mark class="orth">عَلامَ</mark> يَعيشُ المرءُ في الدَّهرِ خامِلاً * أَيفرحُ في الدُّنيا بيومٍ يُعَدُّ من عُمُرْ</p>
+            <p class="evidence-note">الاستفهام الإنكاري بـ(على + ما) أوجب حذف ألف (ما) وكتابة ألف على قائمة.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">حِكم وأمثال عربية</span>
+            <p class="evidence-text">«سَلْ نفسَكَ <mark class="orth">فيمَ</mark> أنفقتَ يومَكَ، و<mark class="orth">مِمَّ</mark> اكتسبتَ مالَكَ، ولا تحزنْ <mark class="orth-green">على ما</mark> فاتَكَ».</p>
+            <p class="evidence-note">لاحظ المقابلة: (فيمَ / مِمَّ) استفهاميتان حُذفت ألفهما، و(على ما) موصولة بقيت ألفها.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3.2 & 3.3 -->
+      <article class="rule-card">
+        <div class="rule-card-head">
+          <h3 class="rule-card-title">٢. حذف ياء الاسم المنقوص · ٣. حذف حرف العلة من آخر الفعل</h3>
+          <span class="badge-emerald">الحذف النحوي الإملائي</span>
+        </div>
+        <ul class="rule-list">
+          <li><strong>الاسمُ المنقوصُ:</strong> هو كلُّ اسمٍ معربٍ آخرهُ ياءٌ لازمةٌ مكسورٌ ما قبلَها (قاضي، محامي، داعي، ساعي). <strong>تُحذفُ ياؤه</strong> ويُعَوَّضُ عنها بتنوينِ الكسرِ إذا تحقّقتْ ثلاثةُ شروطٍ معاً: أنْ يكونَ <strong>نكرةً</strong> (مجرداً من أل والإضافة)، وفي حالتَي <strong>الرفعِ أو الجرِّ</strong>. وتثبتُ ياؤه في النصبِ (رأيتُ قاضياً)، وعند التعريفِ بـ(أل) (القاضي)، وعند الإضافةِ (قاضي المحكمةِ).</li>
+          <li><strong>حذفُ حرفِ العلّةِ من آخرِ الفعلِ:</strong> تُحذفُ حروفُ العلّةِ (الألف، الواو، الياء) من آخرِ الفعلِ في حالتينِ:
+            <br>١) <strong>المضارعُ المعتلُّ الآخرِ المجزومُ</strong> (بـ لم، لمّا، لام الأمر، لا الناهية، أدوات الشرط الجازمة)، وتبقى الحركةُ المجانسةُ دليلاً على المحذوفِ: الضمةُ للواو (لم يدعُ)، والكسرةُ للياء (لم يرمِ، إن تأتِ)، والفتحةُ للألف (لا تنسَ، لم يخشَ).
+            <br>٢) <strong>فعلُ الأمرِ</strong> المعتلُّ الآخرِ (مبنيٌّ على حذفِ حرفِ العلةِ): ادعُ، ارمِ، اسعَ، تولَّ، اتقِ.</li>
+        </ul>
+
+        <div class="evidence-heading">◆ الشواهد والأمثلة الموثّقة (الكتاب المدرسي + ٥ أضعاف إضافية)</div>
+        <div class="evidence-grid">
+          <div class="evidence-item">
+            <span class="evidence-source">أمثلة الكتاب المدرسي</span>
+            <p class="evidence-text">حكمَ <mark class="orth">قاضٍ</mark> عادلٌ، وسلّمتُ على <mark class="orth">محامٍ</mark> قديرٍ · إنْ <mark class="orth">تأتِ</mark> إلينا <mark class="orth">تلقَ</mark> خيراً · <mark class="orth">تولَّ</mark> أمورَكَ بنفسِكَ.</p>
+            <p class="evidence-note">جاءت في الكتاب (الوحدة السادسة والتدريبات النحوية والإملائية).</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — الرعد ٧ والطور ١١ / الأعراف ١٩٦</span>
+            <p class="evidence-text">﴿وَلِكُلِّ قَوْمٍ <mark class="orth">هَادٍ</mark>﴾ · ﴿يَوْمَ يَدْعُ <mark class="orth">الدَّاعِ</mark>﴾ · ﴿وَلَا <mark class="orth">تَنسَ</mark> نَصِيبَكَ مِنَ الدُّنْيَا﴾ · ﴿<mark class="orth">ادْعُ</mark> إِلَىٰ سَبِيلِ رَبِّكَ﴾.</p>
+            <p class="evidence-note">«هادٍ» اسم منقوص مرفوع نكرة، و«لا تنسَ» مضارع مجزوم، و«ادعُ» أمر معتل.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — طه ٧٢ والنور ٣١</span>
+            <p class="evidence-text">﴿فَاقْضِ مَا أَنتَ <mark class="orth">قَاضٍ</mark>﴾ · ﴿وَمَن <mark class="orth">يَتَّقِ</mark> اللَّهَ يَجْعَل لَّهُ مَخْرَجًا﴾ · ﴿وَلَمْ <mark class="orth">يَخْشَ</mark> إِلَّا اللَّهَ﴾.</p>
+            <p class="evidence-note">«قاضٍ» خبر مرفوع نكرة حُذفت ياؤه؛ «يتّقِ» و«يخشَ» مجزومان بحذف الياء والألف.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — إيليا أبو ماضي</span>
+            <p class="evidence-text"><mark class="orth">اتَّقِ</mark> اللهَ في قريبٍ وناءٍ * فالمُروءاتُ في الرِّجالِ عَيانُ</p>
+            <p class="evidence-note">«اتّقِ» فعل أمر مبني على حذف حرف العلة الياء مع إبقاء الكسرة.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — البوصيري / المتنبي</span>
+            <p class="evidence-text">كُلُّ <mark class="orth">ساعٍ</mark> إلى المعالي مَشُوقٌ * لم <mark class="orth">يَنَلْ</mark> مَن <mark class="orth">تَوانَ</mark> فيها مُرادا — وقوله: لا <mark class="orth">تَشْتَرِ</mark> العبدَ إلّا والعصا معهُ</p>
+            <p class="evidence-note">«ساعٍ» منقوص مجرور نكرة؛ و«لا تشترِ» مضارع مجزوم بلا الناهية وعلامة جزمه حذف الياء.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">حِكم وأمثال عربية</span>
+            <p class="evidence-text">«كلكم <mark class="orth">راعٍ</mark> وكلكم مسؤولٌ عن رعيّته» · «<mark class="orth">اسْعَ</mark> في الخيرِ ولا <mark class="orth">تَرْجُ</mark> سوى اللهِ» · «رأيتُ <mark class="orth-green">راعياً</mark> أميناً».</p>
+            <p class="evidence-note">تثبت الياء في «راعياً» لأنه منصوب، وتُحذف في «راعٍ» لأنه مرفوع نكرة، وفي «اسعَ/ترجُ» للأمر والجزم.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec-4" class="rule-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">الوحدة الثامنة · الزيادة الكتابية</span>
+          <h2 class="section-title">رابعاً: زيادة الألف والواو خطّاً لا نطقاً</h2>
+        </div>
+        <button type="button" class="mastery-toggle" data-unit="u4" aria-pressed="false" onclick="toggleUnitMastery('u4', this)">
+          تحديد الوحدة كمتقنة
+        </button>
+      </div>
+
+      <!-- 4.1 -->
+      <article class="rule-card">
+        <div class="rule-card-head">
+          <h3 class="rule-card-title">١. زيادة الألف (تُكتَب ولا تُنطَق) في أربعة مواضع</h3>
+          <span class="badge-terracotta">انتبه للواو الأصلية وجمع المذكر</span>
+        </div>
+        <ul class="rule-list">
+          <li><strong>أ) الألف الفارقة بعد واو الجماعة:</strong> تُزاد بعد واو الجماعة المتصلة بالأفعال (الماضي: قالوا، كتبوا؛ الأمر: قولوا، اصبروا؛ المضارع المنصوب والمجزوم: لن يقولوا، لم يدرسوا). <em>ولا تُزاد</em> بعد الواو الأصلية في الفعل المعتل (يدعو، نرجو، يصفو)، ولا بعد واو جمع المذكر السالم عند الإضافة (معلمو المدرسة، حاضرو الحفل).</li>
+          <li><strong>ب) ألف تنوين النصب:</strong> تُزاد آخر الاسم المعرب المنون منصوباً (قلماً، كتاباً، علماً)، إلا إذا انتهى الاسم بـ: ١) تاء مربوطة (مدرسةً)، ٢) همزة على ألف (نبأً، ملجأً)، ٣) همزة قبلها ألف (سماءً، بناءً)، ٤) ألف مقصورة أو قائمة (هدىً، عصاً).</li>
+          <li><strong>ج) كلمة (مائة) ومضاعفاتها:</strong> حتى (تسعمائة) تكتب بالألف وتُنطق «مِئة».</li>
+          <li><strong>د) ألف الإطلاق الشعرية:</strong> في آخر بيت الشعر لإشباع حركة الفتح أو الكسر للضرورة الشعرية، نحو: «... تخرُّ له الجبابرُ ساجدينا».</li>
+        </ul>
+
+        <div class="evidence-heading">◆ الشواهد والأمثلة الموثّقة (الكتاب المدرسي + ٥ أضعاف إضافية)</div>
+        <div class="evidence-grid">
+          <div class="evidence-item">
+            <span class="evidence-source">أمثلة الكتاب المدرسي (الوحدة ٨)</span>
+            <p class="evidence-text">في المكتبةِ <mark class="orth">مائةُ</mark> كتابٍ · التلاميذُ <mark class="orth">كتبوا</mark> الدرسَ · اشتريتُ <mark class="orth">قلماً جديداً</mark> · تخرُّ له الجبابرُ <mark class="orth">ساجدينا</mark>.</p>
+            <p class="evidence-note">الأمثلة الأربعة الأصلية في المجموعة (أ) من درس الإملاء بالوحدة الثامنة.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — الكهف ٢٥ / البقرة ٨٣</span>
+            <p class="evidence-text">﴿وَلَبِثُوا فِي كَهْفِهِمْ ثَلَاثَ <mark class="orth">مِائَةٍ</mark> سِنِينَ وَازْدَادُوا تِسْعًا﴾ · ﴿وَ<mark class="orth">قُولُوا</mark> لِلنَّاسِ <mark class="orth">حُسْنًا</mark>﴾.</p>
+            <p class="evidence-note">فيها زيادة ألف (مائة)، والألف الفارقة (لبثوا/ازدادوا/قولوا)، وألف التنوين (حسناً).</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — الفرقان ٧٠ والأنفال ٦٦</span>
+            <p class="evidence-text">﴿فَإِن يَكُن مِّنكُم <mark class="orth">مِّائَةٌ</mark> صَابِرَةٌ يَغْلِبُوا مِائَتَيْنِ﴾ · ﴿وَعَمِلَ <mark class="orth">عَمَلًا</mark> صَالِحًا﴾.</p>
+            <p class="evidence-note">شواهد قرآنية استُشهد بها في تدريبات الوحدة الثامنة بالكتاب.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — عمرو بن كلثوم</span>
+            <p class="evidence-text">إذا بلغَ الفطامَ لنا رضيعٌ * تخرُّ له الجبابرُ <mark class="orth">ساجدينا</mark></p>
+            <p class="evidence-note">ألف الإطلاق في القافية (استُشهد به في الكتاب المدرسي).</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — امرؤ القيس (ألف الإطلاق)</span>
+            <p class="evidence-text">قِفا نَبْكِ من ذِكرى حبيبٍ ومنزلِ * بسِقطِ اللِّوى بين الدَّخولِ فحوملِ — وقال غيرُه: لا <mark class="orth">تَظْلِمُوا</mark> الناسَ ما استطعتمْ، فالمسلمُ <mark class="orth-green">يدعو</mark> بالخيرِ.</p>
+            <p class="evidence-note">المقابلة الحاسمة: «تظلموا» واو جماعة بالألف الفارقة، و«يدعو» واو أصلية بلا ألف.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">أمثال وتطبيقات مقارنة</span>
+            <p class="evidence-text"><mark class="orth-green">مهندسو</mark> المشروعِ <mark class="orth">أبدعوا</mark> تصميماً <mark class="orth">رائعاً</mark> فوقَ <mark class="orth-green">سماءً</mark> صافيةٍ (خطأ: <mark class="orth">سماءً</mark> تكتب بلا ألف بعد الهمزة).</p>
+            <p class="evidence-note">«مهندسو» جمع مذكر سالم مضاف بلا ألف؛ «أبدعوا» فعل ماضٍ بالألف؛ «تصميماً» بألف التنوين؛ «سماءً» بلا ألف بعدها.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4.2 -->
+      <article class="rule-card">
+        <div class="rule-card-head">
+          <h3 class="rule-card-title">٢. زيادة الواو (تُكتَب ولا تُنطَق) في عَمْرو وألفاظ مخصوصة</h3>
+          <span class="badge-emerald">التفريق والضبط</span>
+        </div>
+        <ul class="rule-list">
+          <li><strong>أ) في آخر كلمة (عَمْرو):</strong> تُزاد الواوُ خطّاً لا نطقاً في حالتَي <strong>الرفعِ والجرِّ</strong> للتفريقِ بينَها وبينَ (عُمَرَ) الممنوعِ من الصرفِ، نحو: جاءَ <mark class="orth">عَمْرٌو</mark>، مررتُ ب<mark class="orth">عَمْرٍو</mark>. <strong>وتُحذَفُ الواوُ في حالةِ النصبِ</strong> وتُنَوَّنُ بالألفِ لأنها مصروفةٌ ولا يلتبس بعُمَرَ (الذي لا ينوَّن): صافحتُ <mark class="orth-green">عَمْراً</mark> (عُمَرَ بلا تنوين).</li>
+          <li><strong>ب) في وسط الألفاظ الخمسة:</strong> (<mark class="orth">أولو، أولي، أولئك، أولاءِ، أولات</mark>). لاحظ: تُزاد فيها الواوُ خطّاً بعد الهمزةِ المضمومةِ ولا تُنطَق، و«أولو/أولي» بمعنى أصحاب و«أولات» بمعنى صاحبات.</li>
+        </ul>
+
+        <div class="evidence-heading">◆ الشواهد والأمثلة الموثّقة (الكتاب المدرسي + ٥ أضعاف إضافية)</div>
+        <div class="evidence-grid">
+          <div class="evidence-item">
+            <span class="evidence-source">أمثلة الكتاب المدرسي (المجموعة ب)</span>
+            <p class="evidence-text">مررتُ ب<mark class="orth">عمروٍ</mark> · <mark class="orth">أولو</mark> الألبابِ يفهمون التوجيهاتِ · أقدّرُ <mark class="orth">أولاتِ</mark> الفضلِ.</p>
+            <p class="evidence-note">جاء عمرو مجروراً بالواو، وأولو/أولات بزيادة الواو وسطاً.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — فاطر ١ وآل عمران ١١٩ والطلاق ٤</span>
+            <p class="evidence-text">﴿جَاعِلِ الْمَلَائِكَةِ رُسُلًا <mark class="orth">أُولِي</mark> أَجْنِحَةٍ﴾ · ﴿هَا أَنتُمْ <mark class="orth">أُولَاءِ</mark> تُحِبُّونَهُمْ﴾ · ﴿وَ<mark class="orth">أُولَاتُ</mark> الْأَحْمَالِ أَجَلُهُنَّ أَن يَضَعْنَ حَمْلَهُنَّ﴾.</p>
+            <p class="evidence-note">شواهد قرآنية وردت في أمثلة وتدريبات الكتاب المدرسي (الوحدة ٨).</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — آل عمران ١٩٠ والأحقاف ٣٥</span>
+            <p class="evidence-text">﴿لَآيَاتٍ <mark class="orth">لِّأُولِي</mark> الْأَلْبَابِ﴾ · ﴿فَاصْبِرْ كَمَا صَبَرَ <mark class="orth">أُولُو</mark> الْعَزْمِ مِنَ الرُّسُلِ﴾.</p>
+            <p class="evidence-note">الواو بعد الهمزة في (أولي/أولو) زائدةٌ رسماً وتُنطق همزةً مضمومةً قصيرة.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — جرير (في الكتاب المدرسي)</span>
+            <p class="evidence-text"><mark class="orth">أولئك</mark> آبائي فجئني بمثلِهم * إذا جمعتْنا يا جريرُ المجامعُ</p>
+            <p class="evidence-note">في «أولئك» اجتماعُ قاعدتين: زيادة الواو وسطاً وحذف الألف بعد اللام!</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — زهير / مثال إعرابي لعمرو</span>
+            <p class="evidence-text">«فتحَ <mark class="orth">عَمْرُو</mark> بنُ العاصِ مصرَ، وأرسلَ إلى <mark class="orth-green">عُمَرَ</mark> بنِ الخطّابِ، وأكرمَ الخليفةُ <mark class="orth-green">عَمْراً</mark>».</p>
+            <p class="evidence-note">لاحظ: عمرٌو بالواو في الرفع، عُمَرَ بلا واو وبلا تنوين، عَمْراً بألف التنوين بلا واو.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">حِكم وأقوال مأثورة</span>
+            <p class="evidence-text">«ما يتذكّرُ إلا <mark class="orth">أولو</mark> العقولِ، و<mark class="orth">أولاتُ</mark> البصائرِ يدركنَ العواقبَ، وللهِ درُّ <mark class="orth">عَمْرٍو</mark> في فطنته».</p>
+            <p class="evidence-note">تطبيق متكامل لزيادة الواو في الكلمات الثلاث.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec-5" class="rule-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">الوحدة العاشرة · الوصل والفصل</span>
+          <h2 class="section-title">خامساً: وصل «ما» بما قبلها</h2>
+        </div>
+        <button type="button" class="mastery-toggle" data-unit="u5" aria-pressed="false" onclick="toggleUnitMastery('u5', this)">
+          تحديد الوحدة كمتقنة
+        </button>
+      </div>
+
+      <article class="rule-card">
+        <div class="rule-card-head">
+          <h3 class="rule-card-title">حالات وصل (ما) الكافة والشرطية والموصولة والمصدرية</h3>
+          <span class="badge-emerald">قاعدة الوصل الإملائي</span>
+        </div>
+        <p class="rule-prose">
+          تُوصَلُ <strong>(ما)</strong> غيرُ الاستفهاميةِ بما قبلَها وتبقى ألفُها ثابتةً (خلافاً للاستفهاميةِ التي تُحذفُ ألفُها بعد الجارِّ) في المجموعاتِ الآتيةِ:
+        </p>
+        <ul class="rule-list">
+          <li><strong>١. «ما» الكافةُ مع (إنَّ وأخواتِها) وبعضِ الأفعالِ:</strong> تكفُّ هذه الأدواتِ عن العملِ وتُوصَلُ بها خطّاً: <mark class="orth">إنّما، أنّما، كأنّما، لكنّما، ليتما، لعلّما</mark>؛ ومع الأفعال: <mark class="orth">طالما، قلّما، كثيراما</mark>.</li>
+          <li><strong>٢. «ما» المتصلةُ ببعضِ أدواتِ الشرطِ والظروفِ:</strong> <mark class="orth">إمّا</mark> (إنْ + ما الشرطية مع قلب النون ميماً وإدغامها)، <mark class="orth">أيّما، حيثما، كلّما، أينما</mark>.</li>
+          <li><strong>٣. «ما» الموصولةُ أو المصدريةُ بعد حروفِ الجرِّ:</strong>
+            <br>• تُوصَلُ وتُدمجُ مع (عن، من) فتُكتبان: <mark class="orth">عمّا، ممّا</mark> (بإثبات الألف)، ومع (في، الباء، اللام): <mark class="orth">فيما، بما، لِما</mark> (بإثبات الألف).
+            <br>• وتُكتَبُ <strong>مفصولةً</strong> بعد الكلماتِ المنتهيةِ بألفٍ مقصورةٍ كـ (على، إلى، حتى، بمقتضى) في المنهج المعتمد في الجدول (ب) بالكتاب: <mark class="orth-green">على ما، إلى ما، حتى ما، بمقتضى ما</mark>.</li>
+        </ul>
+
+        <div class="evidence-heading">◆ الشواهد والأمثلة الموثّقة (الكتاب المدرسي + ٥ أضعاف إضافية)</div>
+        <div class="evidence-grid">
+          <div class="evidence-item">
+            <span class="evidence-source">أمثلة الكتاب المدرسي (الوحدة ١٠ — المجموعة ب)</span>
+            <p class="evidence-text">يتحدّثُ الناسُ <mark class="orth">عمّا</mark> وقع للحجاجِ · كلْ <mark class="orth">ممّا</mark> يليكَ · لا تشغلْ بالَكَ <mark class="orth">فيما</mark> لا يعنيكَ · نستعينُ <mark class="orth">بما</mark> في أيدينا · نستعدُّ <mark class="orth">لِما</mark> يطرأُ · سنُحاسَبُ <mark class="orth-green">على ما</mark> نفعلُهُ · استمعوا <mark class="orth-green">إلى ما</mark> يقولُ المتحدّثُ · يُسجَّلُ <mark class="orth-green">حتى ما</mark> يطرأُ في الذهنِ · حكمَ القاضي <mark class="orth-green">بمقتضى ما</mark> ظهر من أدلةٍ.</p>
+            <p class="evidence-note">المجموعة (ب) كاملةً من نص الكتاب المدرسي؛ لاحظ بقاء ألف «ما» في الجميع وفصلها عن المنتهي بألف مقصورة.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — الحجرات ١٠ والإسراء ٢٣</span>
+            <p class="evidence-text">﴿<mark class="orth">إِنَّمَا</mark> الْمُؤْمِنُونَ إِخْوَةٌ﴾ · ﴿<mark class="orth">إِمَّا</mark> يَبْلُغَنَّ عِندَكَ الْكِبَرَ أَحَدُهُمَا﴾.</p>
+            <p class="evidence-note">«إنّما» (ما الكافة)، و«إمّا» (إنْ الشرطية + ما الزائدة).</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — المائدة ٦٤ والقصص ٢٨</span>
+            <p class="evidence-text">﴿<mark class="orth">كُلَّمَا</mark> أَوْقَدُوا نَارًا لِّلْحَرْبِ أَطْفَأَهَا اللَّهُ﴾ · ﴿<mark class="orth">أَيَّمَا</mark> الْأَجَلَيْنِ قَضَيْتُ فَلَا عُدْوَانَ عَلَيَّ﴾.</p>
+            <p class="evidence-note">وصل (ما) بـ(كل) و(أيّ) مع ثبوت ألفها.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">القرآن الكريم — المائدة ٣٢ والشورى ٣٠</span>
+            <p class="evidence-text">﴿فَ<mark class="orth">كَأَنَّمَا</mark> قَتَلَ النَّاسَ جَمِيعًا﴾ · ﴿وَمَا أَصَابَكُم مِّن مُّصِيبَةٍ فَبِ<mark class="orth">مَا</mark> كَسَبَتْ أَيْدِيكُمْ﴾ · ﴿<mark class="orth">عَمَّا</mark> يَعْمَلُونَ﴾.</p>
+            <p class="evidence-note">وصل «ما» الكافة بـ(كأنّ)، والموصولة بالباء و(عن) مع بقاء الألف.</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">شعر عربي — أبو فراس الحمداني والشافعي</span>
+            <p class="evidence-text"><mark class="orth">إنّما</mark> الميْتُ ميْتُ الأحياءِ · وقول الشافعي: <mark class="orth">طالما</mark> جُدْتُ بالودادِ و<mark class="orth">قلّما</mark> دامَ صفوُ الزمانِ، و<mark class="orth">حيثما</mark> سرتَ فالتقوى زادُكَ.</p>
+            <p class="evidence-note">وصل «ما» الكافة بالفعلين (طال، قلّ) وبـ(حيث).</p>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-source">حِكم وأمثال عربية</span>
+            <p class="evidence-text">«<mark class="orth">قلّما</mark> يندمُ من استشارَ»، «تحدّثْ <mark class="orth">عمّا</mark> ينفعُ، واستفدْ <mark class="orth">ممّا</mark> تعلّمتَ، واعلمْ <mark class="orth">أنّما</mark> الحياةُ جهادٌ».</p>
+            <p class="evidence-note">استعمال تطبيقي يجمع الكافة والموصولة في سياق واحد.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section id="sec-compare" class="rule-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">ملخص الفروق الحاسمة</span>
+          <h2 class="section-title">جدول المقارنة المرجعي الشامل</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الظاهرة الإملائية</th>
+              <th>تُحذف / تُزاد / تُوصل</th>
+              <th>الاستثناء أو الحالة المقابلة</th>
+              <th>مثال صحيح مقابل خطأ شائع</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ابن / ابنة</strong></td>
+              <td>تحذف همزتها بين علمين (الأول ابن الثاني) أو بعد (يا)</td>
+              <td>تثبت إذا جاءت خبراً أو أول سطر أو ثُنيت</td>
+              <td>خالد <mark class="orth">بن</mark> الوليد (ص) · خالد ابن الوليد (خ)</td>
+            </tr>
+            <tr>
+              <td><strong>(ما) بعد حرف الجر</strong></td>
+              <td>تُحذف ألفها إذا كانت <strong>استفهامية</strong></td>
+              <td>تثبت ألفها إذا كانت <strong>موصولة/مصدرية</strong></td>
+              <td><mark class="orth">عَمَّ</mark> تسأل؟ (استفهام) · حدّثني <mark class="orth-green">عمّا</mark> قرأتَ (موصولة)</td>
+            </tr>
+            <tr>
+              <td><strong>واو الجماعة vs الأصلية</strong></td>
+              <td>تُزاد الألف الفارقة بعد واو الجماعة في الأفعال</td>
+              <td>لا تُزاد بعد الواو الأصلية ولا واو جمع المذكر المضاف</td>
+              <td>كتب<mark class="orth">وا</mark> · يدع<mark class="orth-green">و</mark> · معلم<mark class="orth-green">و</mark> المدرسة (لا معلموا)</td>
+            </tr>
+            <tr>
+              <td><strong>عَمْرو vs عُمَر</strong></td>
+              <td>تُزاد الواو في (عَمْرو) رفعاً وجرّاً</td>
+              <td>تُحذف الواو في النصب وتُنوَّن بالألف</td>
+              <td>جاء <mark class="orth">عمروٌ</mark> · صافحتُ <mark class="orth-green">عَمْراً</mark> · صافحتُ عُمَرَ</td>
+            </tr>
+            <tr>
+              <td><strong>الاسم المنقوص</strong></td>
+              <td>تُحذف ياؤه وتُعوَّض بتنوين الكسر رفعاً وجرّاً إذا كان نكرة</td>
+              <td>تثبت الياء في النصب أو مع (أل) أو الإضافة</td>
+              <td>مررتُ بـ<mark class="orth">قاضٍ</mark> · رأيتُ <mark class="orth-green">قاضياً</mark> · جاء القاضي</td>
+            </tr>
+            <tr>
+              <td><strong>هذان vs هاتان</strong></td>
+              <td>تُحذف ألف ها التنبيه في (هذا، هذه، هذان، هؤلاء)</td>
+              <td>تثبت الألف في (هاتان، هاتين، ذاك)</td>
+              <td><mark class="orth">هذان</mark> كتابان · <mark class="orth-green">هاتان</mark> قصتان</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- QUESTION BANK -->
+    <section id="quiz-bank" class="quiz-section">
+      <div class="quiz-toolbar">
+        <div>
+          <span class="section-kicker">التطبيق العملي المتدرّج</span>
+          <h2 class="section-title">بنك الأسئلة التفاعلي المكثف (٥٤ سؤالاً)</h2>
+        </div>
+        <div class="nav-pills">
+          <button type="button" class="btn btn-primary btn-sm" onclick="revealAllSolutions(true)">إظهار جميع الحلول النموذجية</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="revealAllSolutions(false)">إخفاء جميع الحلول</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="resetQuizProgress(this)">إعادة ضبط التدريبات</button>
+        </div>
+      </div>
+
+      <!-- PART A: MCQs -->
+      <div class="quiz-block" id="qb-mcq">
+        <h3 class="quiz-block-title">القسم (أ): أسئلة الاختيار من متعدد الدقيقة (١٥ سؤالاً)</h3>
+        <p class="quiz-block-desc">اختر الرسم الإملائي الصحيح أو التعليل الدقيق؛ يظهر التصحيح الفوري مع الشرح ويُحفظ رصيدك تلقائياً.</p>
+        <div id="mcq-container"></div>
+      </div>
+
+      <!-- PART B: Justification -->
+      <div class="quiz-block" id="qb-why">
+        <h3 class="quiz-block-title">القسم (ب): أسئلة التعليل وبيان السبب (١٠ أسئلة)</h3>
+        <p class="quiz-block-desc">اقرأ الكلمة المظلّلة، واذكر في ذهنك أو في خانة التدريب سبب الحذف أو الزيادة أو الوصل، ثم اعرض الإجابة النموذجية للمقارنة.</p>
+        <div id="why-container"></div>
+      </div>
+
+      <!-- PART C: Error Correction -->
+      <div class="quiz-block" id="qb-fix">
+        <h3 class="quiz-block-title">القسم (ج): تصحيح الأخطاء الإملائية في الجمل والفقرة الشاملة (٩ تدريبات)</h3>
+        <p class="quiz-block-desc">تدرّب على اكتشاف الخطأ الإملائي في الجمل الثماني، ثم انقر على الكلمات المخطوطة خطأً في «المختبر الإملائي» لتصحيحها فوراً.</p>
+        <div id="fix-sentences-container"></div>
+
+        <div class="q-card">
+          <p class="q-stem"><span class="q-num">التدريب ٩</span> <strong>الفقرة التطبيقية الشاملة (١١ خطأً إملائياً خفياً):</strong> اضغط على كل كلمةٍ مظلّلةٍ باللون الأصفر لاكتشاف تصحيحها وتعليلها:</p>
+          <div class="paragraph-lab" id="paragraph-lab">
+            في صباحِ يومٍ مشرقٍ، كتبَ الطالبُ <button type="button" class="err-token" onclick="fixToken(this, 'عَمْرٌو', 'تُزاد الواو في (عَمْرو) رفعاً للتفريق بينه وبين عُمَر')">عمرُ</button> رسالةً، ثم قالَ لأخيهِ طارقٍ <button type="button" class="err-token" onclick="fixToken(this, 'بنِ', 'تُحذف همزة الوصل من (ابن) لوقوعها نعتاً بين علمين ثانيهما أب للأول')">ابنِ</button> سعيدٍ: «<button type="button" class="err-token" onclick="fixToken(this, 'بسمِ', 'تُحذف همزة (اسم) في البسملة الكاملة التامة')">باسمِ</button> اللهِ الرحمنِ الرحيمِ، <button type="button" class="err-token" onclick="fixToken(this, 'عَمَّ', 'تُحذف ألف (ما) الاستفهامية وتُقلب نون عن ميماً وتُدغم')">عمّا</button> تبحثُ <button type="button" class="err-token" onclick="fixToken(this, 'فيمَ', 'تُحذف ألف (ما) الاستفهامية بعد حرف الجر (في)')">فيما</button> بين يديك؟». فأجابَ طارقٌ: «أقرأُ كتاباً <button type="button" class="err-token" onclick="fixToken(this, 'لِلّغةِ', 'تُحذف همزة (أل) بعد لام الجر وتُدمج في الاسم المبدوء بلام فتكتب بلامين')">لللغةِ</button> العربيةِ؛ فـ<button type="button" class="err-token" onclick="fixToken(this, 'إنّما', 'تُوصل (ما) الكافة بـ (إنّ) فتُكتب كلمة واحدة')">إنّ ما</button> اللغاتُ حافظةٌ للتراثِ، و<button type="button" class="err-token" onclick="fixToken(this, 'معلمو', 'جمع مذكر سالم مضاف لا تُزاد بعد واوه الألف الفارقة')">معلموا</button> المدرسةِ — كالأستاذِ الفاضلِ الذي <button type="button" class="err-token" onclick="fixToken(this, 'يدعو', 'فعل مضارع معتل الآخر بواو أصلية لا تُزاد بعدها الألف الفارقة')">يدعوا</button> إلى إتقانِها — لم <button type="button" class="err-token" onclick="fixToken(this, 'ينسَ', 'فعل مضارع معتل الآخر مجزوم بـ(لم) وعلامة جزمه حذف حرف العلة الألف')">ينسى</button> أحدٌ فضلَهم، وكلُّ <button type="button" class="err-token" onclick="fixToken(this, 'ساعٍ', 'اسم منقوص نكرة مرفوع تُحذف ياؤه ويعوض بتنوين الكسر')">ساعي</button> للعلمِ مأجورٌ».
+          </div>
+          <div class="feedback-box is-neutral" id="lab-feedback"></div>
+        </div>
+      </div>
+
+      <!-- PART D: Fill in the blank -->
+      <div class="quiz-block" id="qb-fill">
+        <h3 class="quiz-block-title">القسم (د): إكمال الفراغ بالرسم الإملائي الدقيق (١٠ أسئلة)</h3>
+        <p class="quiz-block-desc">اكتب الكلمة المطلوبة في الفراغ ثم اضغط «تحقق» لمقارنة رسمك الإملائي بالإجابة الدقيقة.</p>
+        <div id="fill-container"></div>
+      </div>
+
+      <!-- PART E: Sentence Construction -->
+      <div class="quiz-block" id="qb-compose">
+        <h3 class="quiz-block-title">القسم (هـ): صياغة جمل مفيدة وفق شروط إملائية محددة (١٠ مهام)</h3>
+        <p class="quiz-block-desc">صُغ جملةً من إنشائك ثم استعرض النماذج المقترحة.</p>
+        <div id="compose-container"></div>
+      </div>
+    </section>
+
+    <!-- ANSWER KEY SECTION -->
+    <section id="answer-key" class="rule-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">المرجع الكامل للحلول</span>
+          <h2 class="section-title">مفتاح الإجابات والحلول النموذجية المفصّلة</h2>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="toggle-master-key-btn" onclick="toggleMasterKey()">
+          عرض مفتاح الحلول الكامل
+        </button>
+      </div>
+      <div class="filter-row">
+        <div class="field-wrap">
+          <label class="field-label" for="key-filter">تصفية الحلول حسب القسم:</label>
+          <select id="key-filter" class="select-input" onchange="filterMasterKey(this.value)">
+            <option value="all">جميع الأقسام (٥٤ سؤالاً)</option>
+            <option value="mcq">القسم (أ): الاختيار من متعدد</option>
+            <option value="why">القسم (ب): أسئلة التعليل</option>
+            <option value="fix">القسم (ج): تصحيح الأخطاء</option>
+            <option value="fill">القسم (د): إكمال الفراغ</option>
+            <option value="compose">القسم (هـ): صياغة الجمل</option>
+          </select>
+        </div>
+      </div>
+      <div id="master-key-body" style="display: none;">
+        <div id="master-key-list" class="answer-key-grid"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      المصادر العلمية: كتاب اللغة العربية للصف التاسع الأساسي (الجزء الأول — الوحدات ٢، ٣، ٤، ٥، ٦، ٨، ١٠) والملخص المرجعي المرفق، معزّزاً بشواهد القرآن الكريم ودواوين الشعر العربي الفصيح.
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    if (!window.notebookAppApi) {
+      window.notebookAppApi = {
+        getAppState: async function () {
+          try { return JSON.parse(localStorage.getItem("imla9_state") || "null"); } catch (e) { return null; }
+        },
+        setAppState: async function (state) {
+          try { localStorage.setItem("imla9_state", JSON.stringify(state)); } catch (e) {}
+        },
+        notifyAppReady: function () {}
+      };
+    }
+  </script>
+  <script>
+    // Data Arrays (using backticks defensively)
+    const mcqData = [
+      {
+        id: `m1`,
+        stem: `الجملةُ المكتوبةُ إملائياً كتابةً صحيحةً هي:`,
+        options: [`أُلقي يوسفُ ابنُ يعقوبَ في الجبِّ`, `أُلقي يوسفُ بنُ يعقوبَ في الجبِّ`, `يا ابنَ اليمنِ احذرِ الغزوَ`, `باسمِ اللهِ الرحمنِ الرحيمِ`],
+        correct: 1,
+        explain: `تُحذف همزة (ابن) بين علمين ثانيهما أب للأول ونعتاً مفرداً: «يوسفُ بنُ يعقوبَ»، أما بعد «يا» فتُكتب «يا بنَ»، وفي البسملة الكاملة «بسمِ».`
+      },
+      {
+        id: `m2`,
+        stem: `أيُّ عبارةٍ ممّا يأتي يجبُ فيها <strong>إثباتُ همزةِ (ابن)</strong> لا حذفُها؟`,
+        options: [`سافرَ عليُّ بنُ أبي طالبٍ`, `إنَّ محمداً ابنُ عبدِ اللهِ رسولٌ`, `يا بنَ الكرامِ أقبلْ`, `فتحتْ مصرُ على يدِ عمرو بنِ العاصِ`],
+        correct: 1,
+        explain: `تثبت همزة (ابن) إذا وقعت <strong>خبراً</strong> (خبر إنّ مرفوع في: إنّ محمداً ابنُ عبدِ اللهِ) لا نعتاً.`
+      },
+      {
+        id: `m3`,
+        stem: `عند إدخال لامِ الجرِّ على كلمة (اللّسان)، تُكتَبُ إملائياً:`,
+        options: [`للسانِ`, `للّسانِ`, `لللسانِ`, `لاللسانِ`],
+        correct: 1,
+        explain: `تُحذف همزة (أل) ولامُها كراهةَ اجتماعِ ثلاثِ لاماتٍ وتُكتب بلامين فقط مع الشدة: «لِلّسانِ» (ومثلها: لِلّغةِ، لِلّيلِ).`
+      },
+      {
+        id: `m4`,
+        stem: `الكلمةُ التي <strong>لا تُحذَفُ</strong> الألفُ من وسطها خطّاً هي:`,
+        options: [`هذانِ`, `هؤلاءِ`, `هاتانِ`, `أولئك`],
+        correct: 2,
+        explain: `تُثبَت ألفُ ها التنبيه في اسم الإشارة للمثنى المؤنث (هاتانِ / هاتينِ)، بينما تُحذف في (هذا، هذه، هذان، هؤلاء، ذلك، أولئك).`
+      },
+      {
+        id: `m5`,
+        stem: `متى تُثبَتُ الألفُ في كلمةِ (رحمن / رحمان) ولا تُحذفُ؟`,
+        options: [`إذا دخلت عليها الباء`, `إذا كانت عَلَماً لله معرّفةً بـ(ال)`, `إذا جاءت نكرةً غيرَ معرّفةٍ بـ(ال)`, `لا تثبتُ أبداً`],
+        correct: 2,
+        explain: `وفق قاعدة الكتاب المدرسي: تُحذف الألف من «الرحمن» إذا كانت عَلَماً لله معرّفاً بـ(ال)، وتثبت إذا نُكِّرت مثل: «يا رحمانُ» أو «إلهٌ رحمانٌ».`
+      },
+      {
+        id: `m6`,
+        stem: `ما سببُ حذفِ الألفِ بعد الميمِ في كلمةِ (السموات) وفقَ جدولِ الكتابِ المدرسيِّ؟`,
+        options: [`لوقوعها بين علمين`, `لتسهيلِ الكتابةِ وعدمِ اجتماعِ الألفينِ قبلَ الواوِ وبعدها`, `لأنّها أداةُ استفهامٍ`, `للتفريقِ بينها وبين عمر`],
+        correct: 1,
+        explain: `نصّ جدول الكتاب المدرسي في الوحدة الرابعة على أن الألف في (السموات) تُحذف لتسهيل الكتابة ولعدم اجتماع الألفين قبل الواو وبعدها.`
+      },
+      {
+        id: `m7`,
+        stem: `الجملةُ الصحيحةُ في استخدامِ (ما) الاستفهاميةِ هي:`,
+        options: [`عمّا تتساءلونَ يا رفاقُ؟`, `إلى ما ننتظرُ هنا؟`, `حتّامَ ينصفُ المظلومُ؟`, `لِما يتأخّرُ بعضُ الحجاجِ؟`],
+        correct: 2,
+        explain: `تُحذف ألف (ما) الاستفهامية بعد حروف الجرّ؛ لذا الصواب: «عَمَّ»، «إلامَ»، «لِمَ»، و«حتّامَ».`
+      },
+      {
+        id: `m8`,
+        stem: `لماذا ثَبَتَتِ الألفُ في «يتحدثُ الناسُ <strong>عمّا</strong> وقعَ للحجاجِ»؟`,
+        options: [`لأنّها ما الكافة`, `لأنّها ما الموصولةُ بمعنى (الذي)`, `لأنّها ما الاستفهامية`, `لأنّها للضرورة الشعرية`],
+        correct: 1,
+        explain: `«عمّا» هنا تتكوّن من (عن + ما الموصولة) بمعنى «عن الذي وقع»، و«ما» الموصولة لا تُحذف ألفها عند وصلها بحرف الجرّ.`
+      },
+      {
+        id: `m9`,
+        stem: `اخترِ الرسمَ الصحيحَ للاسمِ المنقوصِ في جملةِ: «أثنيتُ على ...... مخلصٍ»:`,
+        options: [`محامي`, `محامياً`, `محامٍ`, `محاميٍ`],
+        correct: 2,
+        explain: `«محامٍ» اسم منقوص نكرة مجرور بـ(على)، فتُحذف ياؤه ويُعَوَّض عنها بتنوين الكسر في حالتَي الرفع والجرّ.`
+      },
+      {
+        id: `m10`,
+        stem: `أيُّ فعلٍ ممّا يأتي كُتِبَ كتابةً إملائيةً صحيحةً؟`,
+        options: [`لا تنسى ذكرَ اللهِ`, `إنْ تأتي إلينا تلقى خيراً`, `تولَّ أمورَكَ بنفسِكَ`, `لم يدعوا المسلمُ إلا ربَّهُ`],
+        correct: 2,
+        explain: `«تولَّ» فعل أمر مبني على حذف حرف العلة الألف؛ أمّا البقية فالصواب فيها: لا تنسَ، إن تأتِ تلقَ، لم يدعُ.`
+      },
+      {
+        id: `m11`,
+        stem: `الكلمةُ التي <strong>لا يجوزُ</strong> وضعُ الألفِ الفارقةِ بعدَ واوِها هي:`,
+        options: [`الطلابُ لم يدرسوا`, `المعلمون قالوا خيراً`, `مهندسو المشروعِ أبدعوا`, `اصبروا على الطلبِ`],
+        correct: 2,
+        explain: `«مهندسو» جمع مذكر سالم حُذفت نونه للإضافة، وواوه علامةُ رفعٍ لا واو جماعة؛ لذا لا تُزاد بعدها الألف الفارقة.`
+      },
+      {
+        id: `m12`,
+        stem: `الاسمُ المنصوبُ المنونُ الذي <strong>لا تُزادُ بعده ألفُ تنوينِ النصبِ</strong> هو:`,
+        options: [`رأيتُ كتاباً`, `حملتُ قلماً`, `شاهدتُ سماءً`, `كرّمتُ زيداً`],
+        correct: 2,
+        explain: `«سماءً» تنتهي بهمزة متطرفة مسبوقة بألف مدّ، فلا تقع بين ألفين وتُكتب بلا ألف بعدها.`
+      },
+      {
+        id: `m13`,
+        stem: `الجملةُ الصحيحةُ في رسمِ (عَمْرو) و(عُمَر) هي:`,
+        options: [`صافحتُ عمروٍ في الحفلِ`, `سلمتُ على عمراً`, `رأيتُ عَمْراً يقرأُ كتاباً`, `جاءَ عمرٌ بالواوِ`],
+        correct: 2,
+        explain: `تُزاد الواو في (عَمْرو) رفعاً وجرّاً وتُحذف في النصب مع تنوين الفتح لأنها مصروفة: «رأيتُ عَمْراً».`
+      },
+      {
+        id: `m14`,
+        stem: `ما إعرابُ ونوعُ «ما» في قولِ الشاعرِ: «إنّما الميْتُ ميْتُ الأحياءِ»؟`,
+        options: [`استفهاميةٌ مجرورة`, `كافّةٌ وصلت بـ(إنَّ) فكفّتها عن العمل`, `شرطيةٌ جازمة`, `زائدة في فعل الأمر`],
+        correct: 1,
+        explain: `«ما» الكافة تتصل بـ(إنّ وأخواتها) فتكفّها عن نصب الاسم وتُكتب متصلةً بها (إنّما).`
+      },
+      {
+        id: `m15`,
+        stem: `إذا دخلتْ (إنْ) الشرطيةُ على (ما)، فإنّها تُرسَمُ إملائياً:`,
+        options: [`إن ما`, `إنما`, `إمّا`, `أمّا`],
+        correct: 2,
+        explain: `إنْ (الشرطية) + ما = «إمّا» بكسر الهمزة وتشديد الميم (مثل: ﴿إمّا يبلغنَّ عندكَ الكِبَرَ﴾).`
+      }
+    ];
+
+    const whyData = [
+      { id: `w1`, q: `حذف همزة الوصل في «عليُّ <mark class="orth">بنُ</mark> أبي طالبٍ» وإثباتها في «كان عليٌّ <mark class="orth-green">ابنَ</mark> عمِّ النبيِّ».`, a: `حُذفت في الأولى لوقوعها نعتاً بين علمين ثانيهما أب للأول؛ وثبتت في الثانية لأنها وقعت خبراً لـ(كان) وليس نعتاً.` },
+      { id: `w2`, q: `حذف همزة (اسم) في «<mark class="orth">بسمِ</mark> اللهِ الرحمنِ الرحيمِ» وإثباتها في «<mark class="orth-green">باسمِ</mark> اللهِ نبدأُ».`, a: `حُذفت في الأولى لأنها وردت في البسملة الكاملة التامة، وثبتت في الثانية لأن البسملة غير مكتملة.` },
+      { id: `w3`, q: `رسم كلمة «<mark class="orth">لِلَّيلِ</mark>» بلامين لا بثلاث لامات.`, a: `دخلت لام الجرّ على الاسم المعرّف بـ(أل) المبدوء بلام (الليل)، فحُذفت همزة (أل) ولامُها كراهة توالي ثلاث لامات في الخط.` },
+      { id: `w4`, q: `حذف الألف الوسطية من «<mark class="orth">أولئك</mark>» و«<mark class="orth">لكنَّ</mark>».`, a: `تُحذف الألف من «أولاء» إذا اتصلت بها الكاف اختصاراً، وتُحذف من «لكنَّ» اختصاراً في الكتابة لكثرة استعمالها.` },
+      { id: `w5`, q: `حذف ألف (ما) في «<mark class="orth">علامَ</mark> الخلافُ؟» وإثباتها في «أثنيتُ <mark class="orth-green">على ما</mark> فعلتَ».`, a: `في الأولى «ما» استفهامية مسبوقة بحرف الجرّ (على) فحُذفت ألفها وقُلبت ألف (على) قائمةً؛ وفي الثانية «ما» موصولة فبقيت ألفها.` },
+      { id: `w6`, q: `حذف الياء في «حكمَ <mark class="orth">قاضٍ</mark>» وإثباتها في «سألتُ <mark class="orth-green">قاضياً</mark>».`, a: `«قاضٍ» اسم منقوص نكرة مرفوع فحُذفت ياؤه وعُوِّض عنها بتنوين الكسر؛ وفي «قاضياً» جاء منصوباً فتثبت ياؤه.` },
+      { id: `w7`, q: `حذف الواو في «لم <mark class="orth">يدعُ</mark>» وبقاء الواو في «<mark class="orth-green">يدعو</mark>».`, a: `«لم يدعُ» مضارع معتل الآخر مجزوم بـ(لم) وعلامة جزمه حذف حرف العلة الواو؛ أما «يدعو» فمرفوع غير مجزوم فتبقى واوه الأصلية.` },
+      { id: `w8`, q: `عدم زيادة الألف بعد الواو في «<mark class="orth-green">يدعو</mark>» و«<mark class="orth-green">معلمو</mark> الخيرِ»، وزيادتها في «<mark class="orth">كتبوا</mark>».`, a: `في «يدعو» الواو أصلية من بنية الفعل، وفي «معلمو» هي علامة رفع جمع المذكر السالم المضاف؛ أما في «كتبوا» فهي واو الجماعة فتُزاد بعدها الألف الفارقة.` },
+      { id: `w9`, q: `إثبات الواو في «مررتُ بـ<mark class="orth">عَمْرٍو</mark>» وحذفها في «أكرمتُ <mark class="orth-green">عَمْراً</mark>».`, a: `تُزاد الواو في (عَمْرو) رفعاً وجرّاً للتفريق بينها وبين (عُمَر) الممنوع من الصرف؛ وتُحذف في النصب وتُنوَّن بالألف لأنها مصروفة فلا يقع التباس بعُمَر غير المنوّن.` },
+      { id: `w10`, q: `زيادة الواو في وسط كلمة «<mark class="orth">أولو</mark> الألبابِ» و«<mark class="orth">أولاتِ</mark> الفضلِ».`, a: `الواو في الألفاظ الخمسة (أولو، أولي، أولئك، أولاء، أولات) واوٌ زائدةٌ رسماً لا نطقاً، تُنطق قبلها همزة مضمومة قصيرة.` }
+    ];
+
+    const fixSentences = [
+      { id: `fx1`, wrong: `يا <mark class="orth">ابن</mark> آدمَ اتّقِ اللهَ في السرِّ والعلنِ.`, right: `يا <mark class="orth-green">بنَ</mark> آدمَ اتّقِ اللهَ في السرِّ والعلنِ.`, reason: `تُحذف همزة (ابن) إذا وقعت بعد (يا) النداء.` },
+      { id: `fx2`, wrong: `ألقى الأستاذُ كلمةً <mark class="orth">للامةِ</mark> في حفلِ التخرّجِ.`, right: `ألقى الأستاذُ كلمةً <mark class="orth-green">للأمّةِ</mark> (وإذا المقصود اللغة: <mark class="orth-green">للّغةِ</mark>).`, reason: `تُحذف همزة الوصل من (أل) التعريف بعد دخول لام الجرِّ (لـ + الأمّة = للأمّةِ / لـ + اللغة = للّغةِ).` },
+      { id: `fx3`, wrong: `<mark class="orth">هاؤلاءِ</mark> الطلابُ مجتهدون <mark class="orth">لاكنَّ</mark> الكسولَ متأخرٌ.`, right: `<mark class="orth-green">هؤلاءِ</mark> الطلابُ مجتهدون <mark class="orth-green">لكنَّ</mark> الكسولَ متأخرٌ.`, reason: `تُحذف الألف الوسطية خطّاً من (هؤلاء) ومن (لكنَّ).` },
+      { id: `fx4`, wrong: `<mark class="orth">لما</mark> لم يحضرْ <mark class="orth">عمر</mark> بنُ العاصِ اليومَ؟`, right: `<mark class="orth-green">لِمَ</mark> لم يحضرْ <mark class="orth-green">عَمْرُو</mark> بنُ العاصِ اليومَ؟`, reason: `تُحذف ألف (ما) الاستفهامية بعد اللام (لِمَ)، وتُزاد واو (عَمْرو) في حالة الرفع.` },
+      { id: `fx5`, wrong: `لا <mark class="orth">تنسى</mark> واجبَكَ، و<mark class="orth">اسعى</mark> في قضاءِ حوائجِ الناسِ.`, right: `لا <mark class="orth-green">تنسَ</mark> واجبَكَ، و<mark class="orth-green">اسعَ</mark> في قضاءِ حوائجِ الناسِ.`, reason: `«لا تنسَ» مضارع مجزوم بلا الناهية وعلامة جزمه حذف الألف؛ و«اسعَ» فعل أمر مبني على حذف حرف العلة الألف.` },
+      { id: `fx6`, wrong: `رأيتُ <mark class="orth">عمراً</mark> و<mark class="orth">مأيةَ</mark> فارسٍ <mark class="orth">يدعوا</mark> للخيرِ (صحح الخطأ في «مأية» و«يدعوا»).`, right: `رأيتُ <mark class="orth-green">عَمْراً</mark> و<mark class="orth-green">مائةَ</mark> فارسٍ <mark class="orth-green">يدعون</mark> (أو: فارساً <mark class="orth-green">يدعو</mark>) للخيرِ.`, reason: `«مائة» تكتب بالألف الزائدة بعد الميم؛ و«يدعو» للمفرد واوه أصلية لا تلحقها الألف الفارقة.` },
+      { id: `fx7`, wrong: `أعطى الخليفةُ <mark class="orth">جزاءاً</mark> عظيماً لـ<mark class="orth">ألي</mark> الفضلِ.`, right: `أعطى الخليفةُ <mark class="orth-green">جزاءً</mark> عظيماً لـ<mark class="orth-green">أولي</mark> الفضلِ.`, reason: `لا تُزاد ألف تنوين النصب بعد همزة سبقتها ألف (جزاءً)؛ وتُزاد الواو وسط (أولي).` },
+      { id: `fx8`, wrong: `<mark class="orth">إن ما</mark> الأعمالُ بالنياتِ، و<mark class="orth">طال ما</mark> حرصنا على الإخلاصِ.`, right: `<mark class="orth-green">إنّما</mark> الأعمالُ بالنياتِ، و<mark class="orth-green">طالما</mark> حرصنا على الإخلاصِ.`, reason: `تُوصل (ما) الكافة بـ(إنّ) وبـ(طال) كتابةً.` }
+    ];
+
+    const fillData = [
+      { id: `fl1`, prompt: `قرأتُ سيرةَ عمرَ .......... الخطابِ رضي اللهُ عنه. (كلمة: ابن بالرسم الصحيح)`, accepted: [`بن`, `بنِ`], display: `بنِ`, explain: `وقعت بين علمين ثانيهما أب للأول ونعتاً، فتُحذف همزة الوصل.` },
+      { id: `fl2`, prompt: `.......... ننتظرُ وصولَ القطارِ؟ (أداة: إلى + ما الاستفهامية)`, accepted: [`إلام`, `إلامَ`], display: `إلامَ`, explain: `تُحذف ألف (ما) الاستفهامية وتُقلب ألف (إلى) ألفاً قائمةً.` },
+      { id: `fl3`, prompt: `أنتَ .......... إلى الخيرِ دائماً. (من الاسم المنقوص: الساعي، مرفوعاً نكرة)`, accepted: [`ساع`, `ساعٍ`], display: `ساعٍ`, explain: `اسم منقوص نكرة مرفوع فتُحذف ياؤه ويعوّض عنها بتنوين الكسر.` },
+      { id: `fl4`, prompt: `لم .......... المسلمُ عن ذكرِ ربِّهِ. (المضارع المجزوم من: يسهو)`, accepted: [`يسه`, `يسهُ`], display: `يسهُ`, explain: `مضارع معتل بالواو مجزوم بـ(لم) وعلامة جزمه حذف الواو وإبقاء الضمة.` },
+      { id: `fl5`, prompt: `أكرمَ المديرُ .......... بعد نجاحهِ. (اسم: عَمْرو منصوباً)`, accepted: [`عمرا`, `عمراً`, `عَمْراً`, `عَمْرا`], display: `عَمْراً`, explain: `في النصب تُحذف واو (عَمْرو) وتُنوَّن بالألف لأنها مصروفة.` },
+      { id: `fl6`, prompt: `التلاميذُ لم .......... الدرسَ أمسِ. (الفعل: يكتب مع واو الجماعة)`, accepted: [`يكتبوا`], display: `يكتبوا`, explain: `تُزاد الألف الفارقة بعد واو الجماعة في المضارع المجزوم.` },
+      { id: `fl7`, prompt: `.......... العزمِ من الرسلِ صبروا على الأذى. (أصحاب العزم)`, accepted: [`أولو`, `أولوا`], noteExact: `أولو`, display: `أولو`, explain: `تُكتب (أولو) بواو زائدة وسطاً ودون ألف فارقة في آخرها لأنها ملحقة بجمع المذكر السالم.` },
+      { id: `fl8`, prompt: `تحدّثَ المعلمُ .......... قرأَهُ في المكتبةِ. (عن + ما الموصولة)`, accepted: [`عما`, `عمّا`], display: `عمّا`, explain: `تُدمج (عن + ما الموصولة) وتبقى ألف (ما) ثابتةً.` },
+      { id: `fl9`, prompt: `حفظتُ .......... قصيدةٍ من الشعرِ العربيِّ. (العدد ١٠٠ بالحروف)`, accepted: [`مائة`, `مائةَ`], display: `مائةَ`, explain: `تُزاد الألف كتابةً لا نطقاً بعد ميم (مائة).` },
+      { id: `fl10`, prompt: `.......... يبلغنَّ عندكَ الكبرَ أحدُهما أو كلاهما. (إنْ الشرطية + ما)`, accepted: [`إما`, `إمّا`], display: `إمّا`, explain: `تُدغم نون (إنْ) الشرطية في ميم (ما) وتُكتب «إمّا».` }
+    ];
+
+    const composeData = [
+      { id: `c1`, task: `جملةً مفيدةً تتضمنُ كلمةً فيها حذفٌ في أولِها (من غيرِ اللامِ الزائدةِ).`, sample: `«خالدُ بنُ الوليدِ قائدٌ عبقريٌّ» أو «بسمِ اللهِ الرحمنِ الرحيمِ أفتتحُ عملي».` },
+      { id: `c2`, task: `جملةً مفيدةً تتضمنُ كلمةً فيها حذفٌ في وسطِها من أسماءِ الإشارةِ.`, sample: `«هؤلاءِ الشبابُ عمادُ الأمةِ، وتلكَ إنجازاتُهم».` },
+      { id: `c3`, task: `جملةً استفهاميةً مبدوءةً بـ(ما) الاستفهاميةِ المجرورةِ بـ(عن) أو (حتى).`, sample: `«عَمَّ يبحثُ العلماءُ في هذه الدراسةِ؟» أو «حتّامَ الترددُ في اتخاذِ القرارِ؟».` },
+      { id: `c4`, task: `جملةً تتضمنُ اسماً منقوصاً محذوفَ الياءِ في موضعِ الجرِّ.`, sample: `«استمعَ القاضي إلى شهادةِ راعٍ أمينٍ» أو «مررتُ بمحامٍ يدافعُ عن المظلومِ».` },
+      { id: `c5`, task: `جملةً تجمعُ بين فعلٍ مضارعٍ بواوٍ أصليةٍ وفعلٍ آخرَ بواوِ الجماعةِ.`, sample: `«العاقلُ يدعو إلى الصلحِ، والمصلحونَ سارعوا إلى إطفاءِ الفتنةِ».` },
+      { id: `c6`, task: `جملةً تتضمنُ كلمةَ (عَمْرو) مرفوعةً مرةً ومنصوبةً مرةً أخرى في جملتينِ.`, sample: `«حضرَ عَمْرٌو المجلسَ، فاستقبلَ الحاضرونَ عَمْراً بالترحابِ».` },
+      { id: `c7`, task: `جملةً تتضمنُ اسماً منتهياً بهمزةٍ متطرفةٍ قبلها ألفٌ في حالةِ النصبِ المنوّنِ.`, sample: `«سألَ الطالبُ سؤالاً فسمعَ من أستاذِهِ ثناءً جميلاً ودعاءً صادقاً».` },
+      { id: `c8`, task: `جملةً تتضمنُ (ما) الكافةَ متصلةً بإحدى أخواتِ (إنَّ).`, sample: `«لعلّما النجاحُ قريبٌ لمنِ اجتهدَ» أو «كأنّما البدرُ مصباحٌ في كبدِ السماءِ».` },
+      { id: `c9`, task: `جملةً تتضمنُ لفظَ (أولاتِ) بزيادةِ الواوِ وسطاً.`, sample: `«تُكرَّمُ في مجتمعِنا أولاتُ العزيمةِ والفضلِ».` },
+      { id: `c10`, task: `جملةً تفرّقُ فيها بين (فيمَ) الاستفهاميةِ و(فيما) الموصولةِ.`, sample: `«فيمَ تقضي وقتَ فراغِكَ؟ اقضِهِ فيما ينفعُكَ وينفعُ وطنَكَ».` }
+    ];
+
+    // State management via notebookAppApi
+    let appState = {
+      masteredUnits: {},
+      mcqAnswers: {},
+      fillInputs: {},
+      fixedTokensCount: 0
+    };
+
+    function normalizeArabic(str) {
+      if (!str) return '';
+      return str
+        .trim()
+        .replace(/[\u064B-\u065F\u0670]/g, '') // strip tashkeel for lenient comparison when base spelling is exact
+        .replace(/\s+/g, ' ');
+    }
+
+    function updateCounters() {
+      const masteredCount = Object.values(appState.masteredUnits).filter(Boolean).length;
+      const mEl = document.getElementById('mastery-counter');
+      if (mEl) mEl.textContent = `الوحدات المتقنة: ${masteredCount} / 5`;
+
+      let score = 0;
+      mcqData.forEach(q => {
+        if (appState.mcqAnswers[q.id] === q.correct) score++;
+      });
+      const sEl = document.getElementById('score-counter');
+      if (sEl) sEl.textContent = `رصيد الاختيار المتعدد: ${score} / ${mcqData.length}`;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // ignore sandbox transient errors
+        }
+      }
+    }
+
+    function toggleUnitMastery(unitId, btn) {
+      const next = !appState.masteredUnits[unitId];
+      appState.masteredUnits[unitId] = next;
+      if (btn) {
+        btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        btn.textContent = next ? 'تم إتقان الوحدة ✓' : 'تحديد الوحدة كمتقنة';
+      }
+      updateCounters();
+      persistState();
+    }
+
+    function renderMcqs() {
+      const container = document.getElementById('mcq-container');
+      if (!container) return;
+      container.innerHTML = '';
+      mcqData.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.id = `card-${q.id}`;
+
+        const stem = document.createElement('p');
+        stem.className = 'q-stem';
+        stem.innerHTML = `<span class="q-num">${idx + 1}</span> ${q.stem}`;
+        card.appendChild(stem);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'mcq-options';
+
+        const savedChoice = appState.mcqAnswers[q.id];
+
+        q.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mcq-opt';
+          btn.textContent = optText;
+          if (savedChoice !== undefined) {
+            if (optIdx === q.correct && savedChoice === optIdx) btn.classList.add('is-correct');
+            else if (savedChoice === optIdx && optIdx !== q.correct) btn.classList.add('is-wrong');
+            else if (optIdx === q.correct && savedChoice !== undefined) btn.classList.add('is-correct');
+          }
+          btn.onclick = function() { selectMcq(q.id, optIdx); };
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+
+        const fb = document.createElement('div');
+        fb.className = 'feedback-box';
+        fb.id = `fb-${q.id}`;
+        if (savedChoice !== undefined) {
+          const isOk = savedChoice === q.correct;
+          fb.classList.add('is-visible', isOk ? 'is-correct' : 'is-wrong');
+          fb.innerHTML = `<strong>${isOk ? 'إجابة صحيحة!' : 'حاول الانتباه للقاعدة:'}</strong> ${q.explain}`;
+        }
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+    }
+
+    function selectMcq(qId, optIdx) {
+      const q = mcqData.find(item => item.id === qId);
+      if (!q) return;
+      appState.mcqAnswers[qId] = optIdx;
+      const card = document.getElementById(`card-${qId}`);
+      if (card) {
+        const btns = card.querySelectorAll('.mcq-opt');
+        btns.forEach((b, i) => {
+          b.classList.remove('is-correct', 'is-wrong');
+          if (i === q.correct) b.classList.add('is-correct');
+          else if (i === optIdx) b.classList.add('is-wrong');
+        });
+      }
+      const fb = document.getElementById(`fb-${qId}`);
+      if (fb) {
+        const isOk = optIdx === q.correct;
+        fb.className = `feedback-box is-visible ${isOk ? 'is-correct' : 'is-wrong'}`;
+        fb.innerHTML = `<strong>${isOk ? 'إجابة صحيحة!' : 'إجابة غير دقيقة:'}</strong> ${q.explain}`;
+      }
+      updateCounters();
+      persistState();
+    }
+
+    function renderWhyQuestions() {
+      const container = document.getElementById('why-container');
+      if (!container) return;
+      container.innerHTML = '';
+      whyData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <p class="q-stem"><span class="q-num">${idx + 1}</span> علّلِ الرسمَ الإملائيَّ فيما يأتي: ${item.q}</p>
+          <div class="input-group">
+            <div class="field-wrap">
+              <label class="field-label" for="why-in-${item.id}">دوّن تعليلَكَ للمراجعة الذاتية:</label>
+              <input type="text" id="why-in-${item.id}" class="text-input" placeholder="اكتب سبب الحذف أو الإثبات هنا...">
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSolutionDrawer('sol-${item.id}', this)">إظهار الإجابة النموذجية</button>
+          </div>
+          <div class="solution-drawer" id="sol-${item.id}">
+            <strong>التعليل النموذجي:</strong> ${item.a}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderFixSentences() {
+      const container = document.getElementById('fix-sentences-container');
+      if (!container) return;
+      container.innerHTML = '';
+      fixSentences.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <p class="q-stem"><span class="q-num">${idx + 1}</span> صحّحِ الخطأَ الإملائيَّ المظلّلَ مع بيانِ السببِ: ${item.wrong}</p>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSolutionDrawer('sol-${item.id}', this)">إظهار التصحيح والتعليل</button>
+          <div class="solution-drawer" id="sol-${item.id}">
+            <p style="margin:0 0 var(--space-xs)"><strong>الصوابُ:</strong> ${item.right}</p>
+            <p style="margin:0"><strong>التعليلُ:</strong> ${item.reason}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function fixToken(btn, correction, reason) {
+      if (!btn) return;
+      if (!btn.classList.contains('is-fixed')) {
+        btn.classList.add('is-fixed');
+        btn.textContent = correction;
+        appState.fixedTokensCount = document.querySelectorAll('.err-token.is-fixed').length;
+      }
+      const labFb = document.getElementById('lab-feedback');
+      if (labFb) {
+        labFb.className = 'feedback-box is-visible is-correct';
+        labFb.innerHTML = `<strong>تصحيح: «${correction}»</strong> — ${reason} (تم تصحيح ${appState.fixedTokensCount} من أصل 11 موضعاً).`;
+      }
+    }
+
+    function renderFillQuestions() {
+      const container = document.getElementById('fill-container');
+      if (!container) return;
+      container.innerHTML = '';
+      fillData.forEach((item, idx) => {
+        const savedVal = appState.fillInputs[item.id] || '';
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <p class="q-stem"><span class="q-num">${idx + 1}</span> ${item.prompt}</p>
+          <div class="input-group">
+            <div class="field-wrap">
+              <label class="field-label" for="fill-in-${item.id}">إجابتُكَ:</label>
+              <input type="text" id="fill-in-${item.id}" class="text-input" value="${savedVal.replace(/"/g, '&quot;')}">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="checkFill('${item.id}')">تحقق من الإجابة</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSolutionDrawer('sol-${item.id}', this)">إظهار الحل</button>
+          </div>
+          <div class="feedback-box" id="fb-${item.id}"></div>
+          <div class="solution-drawer" id="sol-${item.id}">
+            <strong>الرسم الدقيق:</strong> <mark class="orth-green">${item.display}</mark> — ${item.explain}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function checkFill(id) {
+      const item = fillData.find(f => f.id === id);
+      const input = document.getElementById(`fill-in-${id}`);
+      const fb = document.getElementById(`fb-${id}`);
+      if (!item || !input || !fb) return;
+
+      const raw = input.value.trim();
+      appState.fillInputs[id] = raw;
+      persistState();
+
+      if (!raw) {
+        fb.className = 'feedback-box is-visible is-wrong';
+        fb.textContent = `يرجى كتابة الكلمة أولاً ثم الضغط على تحقق.`;
+        return;
+      }
+
+      const normInput = normalizeArabic(raw);
+      const matched = item.accepted.some(ans => normalizeArabic(ans) === normInput);
+      const exactCheck = item.noteExact ? (raw === item.noteExact || normInput === normalizeArabic(item.noteExact)) : matched;
+
+      if (matched && exactCheck) {
+        fb.className = 'feedback-box is-visible is-correct';
+        fb.innerHTML = `<strong>أحسنت! رسمٌ دقيقٌ (${item.display}).</strong> ${item.explain}`;
+      } else {
+        fb.className = 'feedback-box is-visible is-wrong';
+        fb.innerHTML = `<strong>تحقق من الرسم:</strong> الإجابة الدقيقة هي «<strong>${item.display}</strong>». ${item.explain}`;
+      }
+    }
+
+    function renderComposeQuestions() {
+      const container = document.getElementById('compose-container');
+      if (!container) return;
+      container.innerHTML = '';
+      composeData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <p class="q-stem"><span class="q-num">${idx + 1}</span> صُغْ من إنشائك: ${item.task}</p>
+          <div class="input-group">
+            <div class="field-wrap">
+              <label class="field-label" for="comp-in-${item.id}">جملتك المقترحة:</label>
+              <input type="text" id="comp-in-${item.id}" class="text-input" placeholder="اكتب جملتك هنا...">
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSolutionDrawer('sol-${item.id}', this)">نموذج إجابة</button>
+          </div>
+          <div class="solution-drawer" id="sol-${item.id}">
+            <strong>نموذجٌ صحيحٌ:</strong> ${item.sample}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleSolutionDrawer(drawerId, btn) {
+      const drawer = document.getElementById(drawerId);
+      if (!drawer) return;
+      const isOpen = drawer.classList.toggle('is-open');
+      if (btn) {
+        btn.textContent = isOpen ? 'إخفاء الحل' : 'إظهار الحل';
+      }
+    }
+
+    function revealAllSolutions(show) {
+      const drawers = document.querySelectorAll('.solution-drawer');
+      drawers.forEach(d => {
+        if (show) d.classList.add('is-open');
+        else d.classList.remove('is-open');
+      });
+      const masterBody = document.getElementById('master-key-body');
+      const masterBtn = document.getElementById('toggle-master-key-btn');
+      if (masterBody && masterBtn) {
+        masterBody.style.display = show ? 'block' : 'none';
+        masterBtn.textContent = show ? 'إخفاء مفتاح الحلول الكامل' : 'عرض مفتاح الحلول الكامل';
+      }
+    }
+
+    function toggleMasterKey() {
+      const masterBody = document.getElementById('master-key-body');
+      const masterBtn = document.getElementById('toggle-master-key-btn');
+      if (!masterBody || !masterBtn) return;
+      const isHidden = masterBody.style.display === 'none';
+      masterBody.style.display = isHidden ? 'block' : 'none';
+      masterBtn.textContent = isHidden ? 'إخفاء مفتاح الحلول الكامل' : 'عرض مفتاح الحلول الكامل';
+    }
+
+    function renderMasterKey(filter) {
+      const list = document.getElementById('master-key-list');
+      if (!list) return;
+      list.innerHTML = '';
+
+      const addGroup = (groupKey, title, rows) => {
+        if (filter !== 'all' && filter !== groupKey) return;
+        const card = document.createElement('div');
+        card.className = 'answer-key-card';
+        const h = document.createElement('h3');
+        h.style.margin = '0 0 var(--space-sm)';
+        h.style.color = 'var(--primary)';
+        h.textContent = title;
+        card.appendChild(h);
+
+        const ol = document.createElement('ol');
+        ol.style.margin = '0';
+        ol.style.paddingRight = 'var(--space-lg)';
+        ol.style.display = 'grid';
+        ol.style.gap = 'var(--space-xs)';
+        rows.forEach(r => {
+          const li = document.createElement('li');
+          li.innerHTML = r;
+          ol.appendChild(li);
+        });
+        card.appendChild(ol);
+        list.appendChild(card);
+      };
+
+      addGroup('mcq', 'القسم (أ): إجابات الاختيار من متعدد (١–١٥)', mcqData.map(q => `<strong>${q.options[q.correct]}</strong> — ${q.explain}`));
+      addGroup('why', 'القسم (ب): إجابات التعليل (١–١٠)', whyData.map(w => `${w.q} ← <strong>الجواب:</strong> ${w.a}`));
+      addGroup('fix', 'القسم (ج): إجابات تصحيح الأخطاء (١–٨ + الفقرة)', [
+        ...fixSentences.map(f => `${f.right} — (${f.reason})`),
+        `<strong>الفقرة التطبيقية الشاملة:</strong> عَمْرٌو (واو الرفع) · بنِ (بين علمين) · بسمِ (البسملة التامة) · عَمَّ / فيمَ (حذف ألف ما الاستفهامية) · لِلّغةِ (حذف ألف أل) · إنّما (وصل ما الكافة) · معلمو (جمع مذكر مضاف بلا ألف) · يدعو (واو أصلية بلا ألف فارقة) · ينسَ (مضارع مجزوم بلم بحذف الألف) · ساعٍ (منقوص نكرة مرفوع).`
+      ]);
+      addGroup('fill', 'القسم (د): إجابات إكمال الفراغ (١–١٠)', fillData.map(fl => `<strong>${fl.display}</strong> — ${fl.explain}`));
+      addGroup('compose', 'القسم (هـ): نماذج صياغة الجمل (١–١٠)', composeData.map(c => `${c.task} ← <strong>النموذج:</strong> ${c.sample}`));
+    }
+
+    function filterMasterKey(val) {
+      renderMasterKey(val);
+      const masterBody = document.getElementById('master-key-body');
+      const masterBtn = document.getElementById('toggle-master-key-btn');
+      if (masterBody && masterBody.style.display === 'none') {
+        masterBody.style.display = 'block';
+        if (masterBtn) masterBtn.textContent = 'إخفاء مفتاح الحلول الكامل';
+      }
+    }
+
+    function resetQuizProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'اضغط ثانيةً لتأكيد المسح';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'إعادة ضبط التدريبات';
+      }
+      appState = { masteredUnits: {}, mcqAnswers: {}, fillInputs: {}, fixedTokensCount: 0 };
+      document.querySelectorAll('.mastery-toggle').forEach(b => {
+        b.setAttribute('aria-pressed', 'false');
+        b.textContent = 'تحديد الوحدة كمتقنة';
+      });
+      renderMcqs();
+      renderFillQuestions();
+      updateCounters();
+      persistState();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              masteredUnits: saved.masteredUnits || {},
+              mcqAnswers: saved.mcqAnswers || {},
+              fillInputs: saved.fillInputs || {},
+              fixedTokensCount: saved.fixedTokensCount || 0
+            };
+          }
+        } catch (e) {
+          // fallback cleanly
+        }
+      }
+
+      // Restore mastery toggles
+      document.querySelectorAll('.mastery-toggle').forEach(btn => {
+        const u = btn.getAttribute('data-unit');
+        if (u && appState.masteredUnits[u]) {
+          btn.setAttribute('aria-pressed', 'true');
+          btn.textContent = 'تم إتقان الوحدة ✓';
+        }
+      });
+
+      renderMcqs();
+      renderWhyQuestions();
+      renderFixSentences();
+      renderFillQuestions();
+      renderComposeQuestions();
+      renderMasterKey('all');
+      updateCounters();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
