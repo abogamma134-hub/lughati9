@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b5d47">
   <title>عرض الفرع — منصة لغتي – الصف التاسع</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="viewer-body" data-page="viewer">
@@ -12,5 +15,12 @@
   <main class="frame-wrap" id="frame-wrap"></main>
   <script src="config/branches.js"></script>
   <script src="assets/js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

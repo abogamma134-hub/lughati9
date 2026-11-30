@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b5d47">
   <title>منصة لغتي – الصف التاسع</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="home">
@@ -13,9 +16,10 @@
       <h1>منصة لغتي – الصف التاسع</h1>
       <p>موقع تعليمي عربي بسيط يجمع فروع اللغة العربية الخمسة في مكان واحد، ويعمل دون اتصال بالإنترنت مع حفظ تقدم الطالب على الجهاز نفسه.</p>
       <div class="hero-badges">
-        <span class="pill">يعمل دون اتصال</span>
+        <span class="pill" id="offline-status">جاري تجهيز العمل دون إنترنت...</span>
         <span class="pill">حفظ التقدم على الجهاز</span>
         <span class="pill">النحو والإملاء متاحان الآن</span>
+        <button type="button" id="install-app-btn" class="pill" style="display:none;cursor:pointer;background:#b8891f;color:#fff;border-color:#e9c964">تثبيت كتطبيق على الجهاز</button>
       </div>
     </section>
     <section class="grid" id="branches-grid" aria-label="فروع اللغة العربية"></section>
@@ -23,5 +27,35 @@
   <footer class="site-footer">منصة لغتي – الصف التاسع الأساسي (الجزء الأول)</footer>
   <script src="config/branches.js"></script>
   <script src="assets/js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").then(() => {
+          const el = document.getElementById("offline-status");
+          if (el) el.textContent = "جاهز للعمل دون إنترنت ✓";
+        }).catch(() => {
+          const el = document.getElementById("offline-status");
+          if (el) el.textContent = "يعمل دون اتصال بعد التنزيل";
+        });
+      });
+    }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("install-app-btn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn) installBtn.style.display = "inline-block";
+    });
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.style.display = "none";
+      });
+    }
+  </script>
 </body>
 </html>
