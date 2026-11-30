@@ -1,4 +1,4 @@
-const CACHE_NAME = "lughati9-offline-v1";
+const CACHE_NAME = "lughati9-offline-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
